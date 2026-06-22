@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard administrativo SafeWork para controle de saúde e segurança do trabalho.">
+  <title>SafeWork - Dashboard de Saúde e Segurança do Trabalho</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Link de Acessibilidade (Visível sob foco do teclado) -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <div class="app-container">
+
+    <!-- Cabeçalho (Header) -->
+    <header class="app-header" role="banner">
+
+      <!-- Grupo Esquerdo: Botão de toggle do aside + Logotipo -->
+      <div class="header-left">
+        <button id="btn-toggle-sidebar" class="sidebar-toggle-btn" aria-label="Abrir ou fechar o menu lateral" aria-expanded="true" aria-controls="app-aside">
+          <span class="hamburger-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <div class="logo-area">
+          <span class="logo-icon" aria-hidden="true">🛡️</span>
+          <h1 class="logo-title">SafeWork</h1>
+        </div>
+      </div>
+
+      <!-- Controles de Acessibilidade -->
+      <div class="accessibility-panel" aria-label="Painel de Acessibilidade">
+        <button id="btn-decrease-font" class="accessibility-btn" title="Diminuir Fonte" aria-label="Diminuir tamanho do texto">A-</button>
+        <button id="btn-increase-font" class="accessibility-btn" title="Aumentar Fonte" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-toggle-theme" class="accessibility-btn theme-btn" title="Alternar Tema Claro/Escuro" aria-label="Alternar entre tema claro e escuro">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Tema Escuro</span>
+        </button>
+        <button id="btn-toggle-contrast" class="accessibility-btn contrast-btn" title="Alternar Alto Contraste" aria-label="Alternar Alto Contraste">
+          <span class="contrast-icon" aria-hidden="true">🌓</span>
+          <span class="contrast-label">Alto Contraste</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="body-container">
+
+      <!-- Menu Lateral (Aside) -->
+      <aside id="app-aside" class="app-aside" role="complementary">
+
+        <!-- Cabeçalho do Aside com botão de fechar -->
+        <div class="aside-header">
+          <span class="aside-brand" aria-hidden="true">Menu</span>
+          <button id="btn-close-sidebar" class="btn-close-aside" aria-label="Fechar menu lateral">&times;</button>
+        </div>
+
+        <nav class="app-nav" aria-label="Menu Principal">
+          <ul class="nav-list">
+            <li>
+              <button class="nav-link active" data-tab="dashboard" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">📊</span>
+                <span class="nav-text">Dashboard</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" data-tab="colaboradores">
+                <span class="nav-icon" aria-hidden="true">👥</span>
+                <span class="nav-text">Colaboradores</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" data-tab="setores-cargos">
+                <span class="nav-icon" aria-hidden="true">🏢</span>
+                <span class="nav-text">Setores &amp; Cargos</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" data-tab="epis">
+                <span class="nav-icon" aria-hidden="true">🦺</span>
+                <span class="nav-text">Controle &amp; Entrega EPI</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" data-tab="acidentes">
+                <span class="nav-icon" aria-hidden="true">🚨</span>
+                <span class="nav-text">Registro de Acidentes</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" data-tab="exames">
+                <span class="nav-icon" aria-hidden="true">🩺</span>
+                <span class="nav-text">Exames Médicos</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" data-tab="treinamentos">
+                <span class="nav-icon" aria-hidden="true">📚</span>
+                <span class="nav-text">Treinamentos</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" data-tab="inspecoes">
+                <span class="nav-icon" aria-hidden="true">🔍</span>
+                <span class="nav-text">Inspeções de Segurança</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Overlay para mobile (fecha aside ao clicar fora) -->
+      <div id="aside-overlay" class="aside-overlay" aria-hidden="true"></div>
+
+      <!-- Conteúdo Principal (Main) -->
+      <main id="main-content" class="app-main" role="main" tabindex="-1">
+        <div id="dynamic-content" class="fade-in">
+          <div class="loading-state">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Carregando sistema...</p>
+          </div>
+        </div>
+      </main>
+
+    </div>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="app-footer" role="contentinfo">
+      <div class="footer-content">
+        <p>&copy; 2026 SafeWork. Sistema de Controle de Saúde e Segurança do Trabalho.</p>
+        <p class="footer-accessibility">Este painel segue as diretrizes do W3C e WCAG 2.1 AA.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Região de anúncios para leitores de tela -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JavaScript Principal do Frontend -->
+  <script src="views/js/script.js"></script>
+</body>
+</html>

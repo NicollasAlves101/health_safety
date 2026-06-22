@@ -1,0 +1,1069 @@
+<!DOCTYPE html><html lang="pt" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação completa do Sistema de Saúde e Segurança do Trabalho SafeWork">
+      
+      
+        <meta name="author" content="Equipe SafeWork">
+      
+      
+        <link rel="canonical" href="http://localhost:8000/business_rules/">
+      
+      
+        <link rel="prev" href="../data_dictionary/">
+      
+      
+        <link rel="next" href="../accessibility/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Regras de Negócio - SafeWork — Documentação Técnica</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#regras-de-negocio" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="SafeWork — Documentação Técnica" class="md-header__button md-logo" aria-label="SafeWork — Documentação Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 17-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9m-6-8L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SafeWork — Documentação Técnica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Regras de Negócio
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue" aria-label="Alternar para modo escuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo escuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="light-blue" aria-label="Alternar para modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Arquitetura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API REST
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../data_dictionary/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Dicionário de Dados
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Regras de Negócio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../accessibility/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Acessibilidade
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SafeWork — Documentação Técnica" class="md-nav__button md-logo" aria-label="SafeWork — Documentação Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 17-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9m-6-8L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"></path></svg>
+
+    </a>
+    SafeWork — Documentação Técnica
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data_dictionary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dicionário de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regras de Negócio
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regras de Negócio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#rn-01-validacao-de-estoque-na-entrega-de-epi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-01 — Validação de Estoque na Entrega de EPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-02-decremento-automatico-de-estoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-02 — Decremento Automático de Estoque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-03-reposicao-de-estoque-na-devolucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-03 — Reposição de Estoque na Devolução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-04-reposicao-de-estoque-ao-deletar-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-04 — Reposição de Estoque ao Deletar Entrega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-05-calculo-automatico-de-status-expirado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-05 — Cálculo Automático de Status Expirado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-06-alerta-de-ca-vencido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-06 — Alerta de CA Vencido
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-07-validacao-de-status-do-colaborador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-07 — Validação de Status do Colaborador
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-08-status-automatico-de-inspecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-08 — Status Automático de Inspeção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-09-calculo-de-reciclagem-de-treinamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-09 — Cálculo de Reciclagem de Treinamentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-10-nivel-de-risco-e-episexames" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-10 — Nível de Risco e EPIs/Exames
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acessibilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#rn-01-validacao-de-estoque-na-entrega-de-epi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-01 — Validação de Estoque na Entrega de EPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-02-decremento-automatico-de-estoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-02 — Decremento Automático de Estoque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-03-reposicao-de-estoque-na-devolucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-03 — Reposição de Estoque na Devolução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-04-reposicao-de-estoque-ao-deletar-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-04 — Reposição de Estoque ao Deletar Entrega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-05-calculo-automatico-de-status-expirado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-05 — Cálculo Automático de Status Expirado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-06-alerta-de-ca-vencido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-06 — Alerta de CA Vencido
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-07-validacao-de-status-do-colaborador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-07 — Validação de Status do Colaborador
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-08-status-automatico-de-inspecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-08 — Status Automático de Inspeção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-09-calculo-de-reciclagem-de-treinamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-09 — Cálculo de Reciclagem de Treinamentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rn-10-nivel-de-risco-e-episexames" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RN-10 — Nível de Risco e EPIs/Exames
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="regras-de-negocio">Regras de Negócio<a class="headerlink" href="#regras-de-negocio" title="Permanent link">¶</a></h1>
+<p>Documentação de todas as regras de negócio implementadas no sistema SafeWork.</p>
+<hr>
+<h2 id="rn-01-validacao-de-estoque-na-entrega-de-epi">RN-01 — Validação de Estoque na Entrega de EPI<a class="headerlink" href="#rn-01-validacao-de-estoque-na-entrega-de-epi" title="Permanent link">¶</a></h2>
+<p><strong>Entidades</strong>: <code>Epi</code>, <code>EntregaEpi</code><br>
+<strong>Onde</strong>: <code>ApiController.js</code> → método <code>handle()</code>, bloco <code>POST</code> de <code>entregasEpi</code></p>
+<p><strong>Descrição</strong>: Antes de criar uma entrega de EPI, o sistema verifica:
+1. Se o <code>epiId</code> informado corresponde a um EPI cadastrado
+2. Se a <code>quantidade</code> solicitada é menor ou igual ao <code>quantidadeEstoque</code> disponível</p>
+<p><strong>Comportamento</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Se EPI não encontrado → HTTP 400: "EPI selecionado não existe."
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Se quantidade &gt; estoque → HTTP 400: "Estoque insuficiente para este EPI. Disponível: X"
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Se válido → EntregaEpi criada + Epi.atualizarEstoque(-quantidade)
+</code></pre></div>
+<hr>
+<h2 id="rn-02-decremento-automatico-de-estoque">RN-02 — Decremento Automático de Estoque<a class="headerlink" href="#rn-02-decremento-automatico-de-estoque" title="Permanent link">¶</a></h2>
+<p><strong>Entidades</strong>: <code>Epi</code>, <code>EntregaEpi</code><br>
+<strong>Onde</strong>: <code>ApiController.js</code> + <code>Database.js._inicializarDados()</code></p>
+<p><strong>Descrição</strong>: Ao confirmar uma entrega de EPI, o <code>quantidadeEstoque</code> do EPI é decrementado automaticamente pelo valor de <code>quantidade</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">epi</span><span class="p">.</span><span class="nx">atualizarEstoque</span><span class="p">(</span><span class="o">-</span><span class="nb">Number</span><span class="p">(</span><span class="nx">dados</span><span class="p">.</span><span class="nx">quantidade</span><span class="p">));</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">// Equivalente a: epi.quantidadeEstoque -= dados.quantidade</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Proteção contra negativo</p>
+<p>O método <code>atualizarEstoque()</code> nunca permite que o estoque fique negativo.
+Retorna <code>false</code> se o resultado seria <code>&lt; 0</code>.</p>
+</div>
+<hr>
+<h2 id="rn-03-reposicao-de-estoque-na-devolucao">RN-03 — Reposição de Estoque na Devolução<a class="headerlink" href="#rn-03-reposicao-de-estoque-na-devolucao" title="Permanent link">¶</a></h2>
+<p><strong>Entidades</strong>: <code>Epi</code>, <code>EntregaEpi</code><br>
+<strong>Onde</strong>: <code>ApiController.js</code> → bloco <code>PUT</code> de <code>entregasEpi</code></p>
+<p><strong>Descrição</strong>: Ao atualizar uma EntregaEpi que <strong>ainda não estava como 'Devolvido'</strong> e o novo dado inclui <code>dataDevolucao</code> ou <code>status='Devolvido'</code>, o sistema:</p>
+<ol>
+<li>Busca a entrega original pelo ID</li>
+<li>Verifica se o status atual NÃO é <code>'Devolvido'</code></li>
+<li>Busca o EPI correspondente</li>
+<li>Repõe <code>entrega.quantidade</code> no estoque do EPI</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>EntregaEpi (status: 'Entregue', qtd: 2) → PUT {dataDevolucao: '2026-07-20'}
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Resultado: EntregaEpi.status = 'Devolvido' + Epi.estoque += 2
+</code></pre></div>
+<hr>
+<h2 id="rn-04-reposicao-de-estoque-ao-deletar-entrega">RN-04 — Reposição de Estoque ao Deletar Entrega<a class="headerlink" href="#rn-04-reposicao-de-estoque-ao-deletar-entrega" title="Permanent link">¶</a></h2>
+<p><strong>Entidades</strong>: <code>Epi</code>, <code>EntregaEpi</code><br>
+<strong>Onde</strong>: <code>Database.js</code> → método <code>deletar()</code></p>
+<p><strong>Descrição</strong>: Ao deletar uma EntregaEpi com <code>status='Entregue'</code>, o sistema devolve automaticamente a quantidade ao estoque do EPI.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>DELETE /api/entregas-epi/1
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  (onde entrega #1 tem status='Entregue', qtd=2, epiId=3)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Resultado: Epi #3 recebe +2 no estoque antes de ser removida
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Apenas status 'Entregue'</p>
+<p>Entregas com <code>status='Devolvido'</code> ou <code>status='Expirado'</code> não causam reposição ao serem deletadas, pois o EPI já não está em posse do colaborador.</p>
+</div>
+<hr>
+<h2 id="rn-05-calculo-automatico-de-status-expirado">RN-05 — Cálculo Automático de Status Expirado<a class="headerlink" href="#rn-05-calculo-automatico-de-status-expirado" title="Permanent link">¶</a></h2>
+<p><strong>Entidade</strong>: <code>EntregaEpi</code><br>
+<strong>Onde</strong>: <code>EntregaEpi.estaExpirada()</code> + <code>Database.gerarRelatorioEstatistico()</code></p>
+<p><strong>Descrição</strong>: O status <code>'Expirado'</code> é calculado dinamicamente comparando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>dataLimite = dataEntrega + (validadeUsoDias × 24h)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Se dataLimite &lt; dataAtual → status = 'Expirado'
+</code></pre></div>
+<p><strong>Quando é avaliado</strong>:
+- No relatório de estatísticas do dashboard (para contagem de expiradas)
+- Pode ser consultado individualmente via <code>entrega.estaExpirada()</code></p>
+<div class="admonition note">
+<p class="admonition-title">Não é persistido</p>
+<p>O status expirado é calculado em tempo real, não é gravado permanentemente no objeto até ser chamado.</p>
+</div>
+<hr>
+<h2 id="rn-06-alerta-de-ca-vencido">RN-06 — Alerta de CA Vencido<a class="headerlink" href="#rn-06-alerta-de-ca-vencido" title="Permanent link">¶</a></h2>
+<p><strong>Entidade</strong>: <code>Epi</code><br>
+<strong>Onde</strong>: <code>Epi.estaVencido()</code> + <code>Database.gerarRelatorioEstatistico()</code></p>
+<p><strong>Descrição</strong>: O método <code>estaVencido()</code> verifica se a <code>validadeCA</code> do EPI é anterior à data de referência:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// Se validadeCA &lt; dataReferencia → retorna true (CA vencido)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">dataValidade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">validadeCA</span><span class="p">);</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">return</span><span class="w"> </span><span class="nx">dataValidade</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">dataRef</span><span class="p">;</span>
+</code></pre></div>
+<p>O dashboard exibe o total de EPIs com CA vencido como alerta de conformidade.</p>
+<hr>
+<h2 id="rn-07-validacao-de-status-do-colaborador">RN-07 — Validação de Status do Colaborador<a class="headerlink" href="#rn-07-validacao-de-status-do-colaborador" title="Permanent link">¶</a></h2>
+<p><strong>Entidade</strong>: <code>Colaborador</code><br>
+<strong>Onde</strong>: <code>Colaborador.atualizarStatus()</code></p>
+<p><strong>Descrição</strong>: O campo <code>status</code> só aceita dois valores. Qualquer outro valor é ignorado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">atualizarStatus</span><span class="p">(</span><span class="nx">novoStatus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">novoStatus</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Ativo'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">novoStatus</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Inativo'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">novoStatus</span><span class="p">;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">  </span><span class="c1">// Sucesso</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w">  </span><span class="c1">// Valor inválido ignorado</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">}</span>
+</code></pre></div>
+<hr>
+<h2 id="rn-08-status-automatico-de-inspecao">RN-08 — Status Automático de Inspeção<a class="headerlink" href="#rn-08-status-automatico-de-inspecao" title="Permanent link">¶</a></h2>
+<p><strong>Entidade</strong>: <code>Inspecao</code><br>
+<strong>Onde</strong>: <code>Inspecao.definirStatusFinal()</code></p>
+<p><strong>Descrição</strong>: O <code>status</code> de uma inspeção é calculado automaticamente com base nos <code>itensAvaliados</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Se QUALQUER item tiver aprovado = false → status = 'Reprovado com Pendências'
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Se TODOS os itens tiverem aprovado = true → status = 'Aprovado'
+</code></pre></div>
+<p><strong>Chamado automaticamente em</strong>:
+- <code>adicionarItemAvaliado()</code> — ao adicionar um item via método
+- <code>Database.atualizar()</code> — ao atualizar <code>itensAvaliados</code> via API PUT</p>
+<hr>
+<h2 id="rn-09-calculo-de-reciclagem-de-treinamentos">RN-09 — Cálculo de Reciclagem de Treinamentos<a class="headerlink" href="#rn-09-calculo-de-reciclagem-de-treinamentos" title="Permanent link">¶</a></h2>
+<p><strong>Entidades</strong>: <code>Treinamento</code>, <code>ParticipacaoTreinamento</code><br>
+<strong>Onde</strong>: <code>Database.gerarRelatorioTreinamentosPendentes()</code></p>
+<p><strong>Descrição</strong>: Para cada colaborador ativo × cada treinamento cadastrado, o sistema verifica:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1. Colaborador nunca participou → statusNecessidade = 'Pendente'
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>2. Participação com status 'Reprovado' → statusNecessidade = 'Reprovado (Refazer)'
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>3. Participação com status 'Pendente' → statusNecessidade = 'Agendado/Pendente'
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>4. Participação com status 'Aprovado':
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>   proximaReciclagem = dataRealizacao + validadeMeses
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>   Se proximaReciclagem &lt; hoje → statusNecessidade = 'Expirado (Reciclagem Necessária)'
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>   Se proximaReciclagem &gt;= hoje → statusNecessidade = 'Regular' (não aparece no relatório)
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Apenas pendentes são retornados</p>
+<p>O relatório retorna somente os casos onde <code>statusNecessidade !== 'Regular'</code>.</p>
+</div>
+<hr>
+<h2 id="rn-10-nivel-de-risco-e-episexames">RN-10 — Nível de Risco e EPIs/Exames<a class="headerlink" href="#rn-10-nivel-de-risco-e-episexames" title="Permanent link">¶</a></h2>
+<p><strong>Entidade</strong>: <code>Cargo</code><br>
+<strong>Onde</strong>: Campo <code>nivelRisco</code> (<code>'Baixo'</code> | <code>'Médio'</code> | <code>'Alto'</code>)</p>
+<p><strong>Descrição</strong>: O nível de risco do cargo orienta:
+- Quais EPIs são obrigatórios para o colaborador (decisão do gestor via dashboard)
+- Periodicidade recomendada de exames médicos:
+  - <code>'Baixo'</code> → Exame periódico a cada 2 anos
+  - <code>'Médio'</code> → Exame periódico anual
+  - <code>'Alto'</code> → Exame periódico semestral</p>
+<div class="admonition note">
+<p class="admonition-title">Controle manual</p>
+<p>Esta regra não é automatizada pelo sistema. O gestor de SST usa o campo <code>nivelRisco</code> como referência para tomar as decisões de compliance manualmente através do dashboard.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 SafeWork — Sistema de Controle de Saúde e Segurança do Trabalho
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="http://localhost:3000" target="_blank" rel="noopener" title="SafeWork App" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 0c4.6 0 9.2 1 13.4 2.9l188.4 79.9c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0C57.3 420.7 16.6 239.2 16.1 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0m0 66.8v378.1c138-66.8 175.1-214.8 176-303.4L256 66.9z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotate", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mermaid-tools.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

@@ -1,0 +1,721 @@
+<mxfile host="app.diagrams.net" modified="2026-06-15" agent="SafeWork Documentation" version="21.0.0">
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PÁGINA 1 — ARQUITETURA GERAL DO SISTEMA
+       ══════════════════════════════════════════════════════════════ -->
+  <diagram name="1. Arquitetura Geral" id="arch-general">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Título -->
+        <mxCell id="title1" value="SafeWork — Arquitetura Geral do Sistema" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a237e;" vertex="1" parent="1">
+          <mxGeometry x="327" y="20" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ── BROWSER (CLIENTE) ── -->
+        <mxCell id="browser-box" value="🌐  CLIENTE (Navegador Web)" style="swimlane;fillColor=#e3f2fd;strokeColor=#1565c0;fontStyle=1;fontSize=13;fontColor=#1565c0;startSize=35;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="460" height="550" as="geometry" />
+        </mxCell>
+        <mxCell id="html" value="📄 index.html&#xa;(Ponto de entrada SPA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="60" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="css" value="🎨 css/style.css&#xa;(Estilos WCAG 2.1 AA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;" vertex="1" parent="browser-box">
+          <mxGeometry x="245" y="60" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="js" value="⚙️ views/js/script.js&#xa;(Toda lógica do frontend)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565c0;strokeColor=#0d47a1;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="160" width="415" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Módulos JS -->
+        <mxCell id="mod-label" value="Módulos Internos do script.js" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=11;fontColor=#0d47a1;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="245" width="415" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="📊 DashboardModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="275" width="195" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="👥 ColaboradoresModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="240" y="275" width="175" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="🏢 SetoresCargosModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="330" width="195" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="🦺 EpisModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="240" y="330" width="175" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="🚨 AcidentesModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="385" width="195" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" value="🩺 ExamesModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="240" y="385" width="175" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" value="📚 TreinamentosModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="440" width="195" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" value="🔍 InspecoesModule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="240" y="440" width="175" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="🛠️ UIController (Tema / Acessibilidade / Sidebar)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5cae9;strokeColor=#3949ab;fontSize=11;" vertex="1" parent="browser-box">
+          <mxGeometry x="30" y="495" width="415" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ── HTTP / REST ── -->
+        <mxCell id="http-arrow" value="HTTP / REST API&#xa;fetch() — JSON" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#e65100;strokeWidth=3;fontStyle=1;fontSize=12;fontColor=#e65100;" edge="1" source="js" target="server-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ── BACKEND (SERVIDOR NODE.JS) ── -->
+        <mxCell id="server-box" value="🖥️  SERVIDOR (Node.js — Pure JavaScript)" style="swimlane;fillColor=#e8f5e9;strokeColor=#2e7d32;fontStyle=1;fontSize=13;fontColor=#2e7d32;startSize=35;" vertex="1" parent="1">
+          <mxGeometry x="620" y="100" width="440" height="550" as="geometry" />
+        </mxCell>
+        <mxCell id="srv" value="server.js&#xa;(HTTP nativo — Porta 3000)&#xa;Roteamento Estático + API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a5d6a7;strokeColor=#2e7d32;fontStyle=1;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="55" width="380" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="📋 ApiController.js&#xa;(CRUD genérico + Regras de Negócio)&#xa;Métodos: GET / POST / PUT / DELETE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#81c784;strokeColor=#2e7d32;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="160" width="380" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="💾 Database.js&#xa;(In-Memory Store — Array)&#xa;CRUD + Relatórios Estatísticos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#388e3c;strokeColor=#1b5e20;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="265" width="380" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Modelos -->
+        <mxCell id="models-label" value="Models (Classes POO)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=11;fontColor=#1b5e20;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="350" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cls1" value="Colaborador" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="378" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls2" value="Setor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="155" y="378" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls3" value="Cargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="280" y="378" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls4" value="Epi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="420" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls5" value="EntregaEpi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="155" y="420" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls6" value="Acidente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="280" y="420" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls7" value="ExameMedico" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="462" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls8" value="Treinamento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="155" y="462" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls9" value="ParticipacaoTreinamento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="280" y="462" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cls10" value="Inspecao" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="server-box">
+          <mxGeometry x="30" y="504" width="115" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Setas internas backend -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="srv" target="ctrl" parent="server-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="ctrl" target="db" parent="server-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="db" target="cls1" parent="server-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ── ARMAZENAMENTO ── -->
+        <mxCell id="storage-box" value="🗄️  ARMAZENAMENTO" style="swimlane;fillColor=#fff3e0;strokeColor=#e65100;fontStyle=1;fontSize=13;fontColor=#e65100;startSize=35;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="200" width="340" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ram" value="RAM — Arrays JavaScript&#xa;(In-Memory / Volátil)&#xa;Reinicia com o servidor" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;size=15;" vertex="1" parent="storage-box">
+          <mxGeometry x="70" y="50" width="200" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-srv-ram" value="Leitura/Escrita" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#e65100;strokeWidth=2;" edge="1" source="db" target="ram" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legenda -->
+        <mxCell id="leg" value="LEGENDA&#xa;─────────────────&#xa;→  Dependência direta&#xa;⇢  Comunicação HTTP&#xa;📄  Arquivo estático servido&#xa;🔵  Camada Cliente&#xa;🟢  Camada Servidor&#xa;🟠  Armazenamento" style="text;html=1;strokeColor=#bdbdbd;fillColor=#fafafa;align=left;verticalAlign=top;spacingLeft=8;rounded=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="450" width="260" height="180" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PÁGINA 2 — DIAGRAMA DE CLASSES (POO)
+       ══════════════════════════════════════════════════════════════ -->
+  <diagram name="2. Diagrama de Classes" id="class-diagram">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title2" value="SafeWork — Diagrama de Classes (Backend Models)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a237e;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="1150" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Database -->
+        <mxCell id="Database" value="«class»&#xa;Database" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1565c0;fontColor=#ffffff;strokeColor=#0d47a1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="80" width="280" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="db-attr" value="- tabelas: Object&#xa;- proximoId: Object" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="Database">
+          <mxGeometry y="30" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="db-sep1" value="" style="line;strokeColor=#0d47a1;" vertex="1" parent="Database">
+          <mxGeometry y="80" width="280" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="db-methods" value="+ criar(tabela, dados): Object&#xa;+ ler(tabela, id): Object|null&#xa;+ lerTodos(tabela): Array&#xa;+ atualizar(tabela, id, dados): boolean&#xa;+ deletar(tabela, id): boolean&#xa;+ gerarRelatorioEstatistico(): Object&#xa;+ gerarRelatorioAcidentesPorSetor(): Array&#xa;+ gerarRelatorioTreinamentosPendentes(): Array&#xa;- _inicializarDados(): void&#xa;- _obterClasse(tabela): Class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" vertex="1" parent="Database">
+          <mxGeometry y="90" width="280" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- ApiController -->
+        <mxCell id="ApiController" value="«class»&#xa;ApiController" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#2e7d32;fontColor=#ffffff;strokeColor=#1b5e20;" vertex="1" parent="1">
+          <mxGeometry x="580" y="360" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl-attr" value="- db: Database" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="ApiController">
+          <mxGeometry y="30" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl-sep" value="" style="line;strokeColor=#1b5e20;" vertex="1" parent="ApiController">
+          <mxGeometry y="60" width="280" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl-methods" value="+ handle(req, res, pathname, parts): Promise&#xa;- _sendJson(res, status, data): void&#xa;- _getBody(req): Promise&#xa;- _mapResource(resource): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="ApiController">
+          <mxGeometry y="70" width="280" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Colaborador -->
+        <mxCell id="Colaborador" value="«class»&#xa;Colaborador" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#6a1b9a;fontColor=#ffffff;strokeColor=#4a148c;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="220" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col-attr" value="+ id: number&#xa;+ nome: string&#xa;+ cpf: string&#xa;+ cargoId: number&#xa;+ setorId: number&#xa;+ dataAdmissao: string&#xa;+ status: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Colaborador">
+          <mxGeometry y="30" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="col-sep" value="" style="line;strokeColor=#4a148c;" vertex="1" parent="Colaborador">
+          <mxGeometry y="135" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="col-methods" value="+ atualizarStatus(novoStatus): boolean&#xa;+ toJSON(): Object" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Colaborador">
+          <mxGeometry y="145" width="220" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Setor -->
+        <mxCell id="Setor" value="«class»&#xa;Setor" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#ad1457;fontColor=#ffffff;strokeColor=#880e4f;" vertex="1" parent="1">
+          <mxGeometry x="340" y="80" width="200" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="set-attr" value="+ id: number&#xa;+ nome: string&#xa;+ responsavel: string&#xa;+ localizacao: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Setor">
+          <mxGeometry y="30" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="set-sep" value="" style="line;strokeColor=#880e4f;" vertex="1" parent="Setor">
+          <mxGeometry y="100" width="200" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="set-methods" value="+ atualizarDados(nome, resp, loc): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Setor">
+          <mxGeometry y="110" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Cargo -->
+        <mxCell id="Cargo" value="«class»&#xa;Cargo" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#c62828;fontColor=#ffffff;strokeColor=#b71c1c;" vertex="1" parent="1">
+          <mxGeometry x="900" y="80" width="210" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="car-attr" value="+ id: number&#xa;+ nome: string&#xa;+ descricao: string&#xa;+ nivelRisco: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Cargo">
+          <mxGeometry y="30" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="car-sep" value="" style="line;strokeColor=#b71c1c;" vertex="1" parent="Cargo">
+          <mxGeometry y="100" width="210" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="car-methods" value="+ obterDescricaoCompleta(): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Cargo">
+          <mxGeometry y="110" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Epi -->
+        <mxCell id="Epi" value="«class»&#xa;Epi" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#e65100;fontColor=#ffffff;strokeColor=#bf360c;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="80" width="220" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="epi-attr" value="+ id: number&#xa;+ nome: string&#xa;+ descricao: string&#xa;+ certificadoAprovacao: string&#xa;+ validadeCA: string&#xa;+ quantidadeEstoque: number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Epi">
+          <mxGeometry y="30" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="epi-sep" value="" style="line;strokeColor=#bf360c;" vertex="1" parent="Epi">
+          <mxGeometry y="130" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="epi-methods" value="+ atualizarEstoque(qtd): boolean&#xa;+ estaVencido(dataRef): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Epi">
+          <mxGeometry y="140" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- EntregaEpi -->
+        <mxCell id="EntregaEpi" value="«class»&#xa;EntregaEpi" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#f57f17;fontColor=#ffffff;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="60" y="360" width="230" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-attr" value="+ id: number&#xa;+ colaboradorId: number&#xa;+ epiId: number&#xa;+ dataEntrega: string&#xa;+ quantidade: number&#xa;+ validadeUsoDias: number&#xa;+ dataDevolucao: string|null&#xa;+ status: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="EntregaEpi">
+          <mxGeometry y="30" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-sep" value="" style="line;strokeColor=#e65100;" vertex="1" parent="EntregaEpi">
+          <mxGeometry y="150" width="230" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-methods" value="+ registrarDevolucao(data): boolean&#xa;+ estaExpirada(dataRef): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="EntregaEpi">
+          <mxGeometry y="160" width="230" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Acidente -->
+        <mxCell id="Acidente" value="«class»&#xa;Acidente" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#b71c1c;fontColor=#ffffff;strokeColor=#7f0000;" vertex="1" parent="1">
+          <mxGeometry x="340" y="360" width="210" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ac-attr" value="+ id: number&#xa;+ colaboradorId: number&#xa;+ setorId: number&#xa;+ dataOcorrencia: string&#xa;+ descricao: string&#xa;+ gravidade: string&#xa;+ providenciasTomadas: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Acidente">
+          <mxGeometry y="30" width="210" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ac-sep" value="" style="line;strokeColor=#7f0000;" vertex="1" parent="Acidente">
+          <mxGeometry y="135" width="210" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ac-methods" value="+ registrarProvidencias(texto): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Acidente">
+          <mxGeometry y="145" width="210" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ExameMedico -->
+        <mxCell id="ExameMedico" value="«class»&#xa;ExameMedico" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#00695c;fontColor=#ffffff;strokeColor=#004d40;" vertex="1" parent="1">
+          <mxGeometry x="900" y="360" width="220" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-attr" value="+ id: number&#xa;+ colaboradorId: number&#xa;+ tipoExame: string&#xa;+ dataRealizacao: string&#xa;+ resultado: string&#xa;+ observacoes: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="ExameMedico">
+          <mxGeometry y="30" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-sep" value="" style="line;strokeColor=#004d40;" vertex="1" parent="ExameMedico">
+          <mxGeometry y="130" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-methods" value="+ atualizarResultado(resultado, obs): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="ExameMedico">
+          <mxGeometry y="140" width="220" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Treinamento -->
+        <mxCell id="Treinamento" value="«class»&#xa;Treinamento" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1565c0;fontColor=#ffffff;strokeColor=#0d47a1;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="360" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-attr" value="+ id: number&#xa;+ nome: string&#xa;+ descricao: string&#xa;+ cargaHoraria: number&#xa;+ validadeMeses: number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Treinamento">
+          <mxGeometry y="30" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-sep" value="" style="line;strokeColor=#0d47a1;" vertex="1" parent="Treinamento">
+          <mxGeometry y="115" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-methods" value="+ calcularProximaReciclagem(data): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Treinamento">
+          <mxGeometry y="125" width="220" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ParticipacaoTreinamento -->
+        <mxCell id="ParticipacaoTreinamento" value="«class»&#xa;ParticipacaoTreinamento" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#00838f;fontColor=#ffffff;strokeColor=#006064;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="240" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="pt-attr" value="+ id: number&#xa;+ colaboradorId: number&#xa;+ treinamentoId: number&#xa;+ dataRealizacao: string&#xa;+ status: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="ParticipacaoTreinamento">
+          <mxGeometry y="30" width="240" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="pt-sep" value="" style="line;strokeColor=#006064;" vertex="1" parent="ParticipacaoTreinamento">
+          <mxGeometry y="115" width="240" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pt-methods" value="+ atualizarStatus(novoStatus): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="ParticipacaoTreinamento">
+          <mxGeometry y="125" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Inspecao -->
+        <mxCell id="Inspecao" value="«class»&#xa;Inspecao" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#4527a0;fontColor=#ffffff;strokeColor=#311b92;" vertex="1" parent="1">
+          <mxGeometry x="340" y="620" width="230" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-attr" value="+ id: number&#xa;+ setorId: number&#xa;+ dataInspecao: string&#xa;+ itensAvaliados: Array&#xa;+ status: string&#xa;+ observacoes: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Inspecao">
+          <mxGeometry y="30" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-sep" value="" style="line;strokeColor=#311b92;" vertex="1" parent="Inspecao">
+          <mxGeometry y="130" width="230" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-methods" value="+ adicionarItemAvaliado(nome, aprov): boolean&#xa;+ definirStatusFinal(): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="Inspecao">
+          <mxGeometry y="140" width="230" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Relacionamentos Database → Models -->
+        <mxCell id="r1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="Colaborador" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="Setor" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="Cargo" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="Epi" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="EntregaEpi" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="Acidente" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="ExameMedico" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="Treinamento" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="ParticipacaoTreinamento" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1565c0;strokeWidth=2;" edge="1" source="Database" target="Inspecao" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2e7d32;strokeWidth=2;" edge="1" source="ApiController" target="Database" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PÁGINA 3 — DIAGRAMA ENTIDADE-RELACIONAMENTO (ER)
+       ══════════════════════════════════════════════════════════════ -->
+  <diagram name="3. Diagrama ER (Lógico)" id="er-diagram">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title3" value="SafeWork — Diagrama Entidade-Relacionamento (Modelo Lógico)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a237e;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="1250" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- SETOR -->
+        <mxCell id="er-setor" value="SETOR" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#fce4ec;strokeColor=#ad1457;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;top=0;left=0;right=0;bottom=1;" vertex="1" parent="er-setor">
+          <mxGeometry y="30" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c11" value="🔑 PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;" vertex="1" parent="er-setor-r1">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c12" value="id (integer)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-setor-r1">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;top=0;left=0;right=0;bottom=0;" vertex="1" parent="er-setor">
+          <mxGeometry y="55" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c21" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-setor-r2">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c22" value="nome (string)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-setor-r2">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;top=0;left=0;right=0;bottom=0;" vertex="1" parent="er-setor">
+          <mxGeometry y="80" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c31" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-setor-r3">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c32" value="responsavel (string)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-setor-r3">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;top=0;left=0;right=0;bottom=0;" vertex="1" parent="er-setor">
+          <mxGeometry y="105" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c41" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-setor-r4">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-setor-c42" value="localizacao (string)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-setor-r4">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- CARGO -->
+        <mxCell id="er-cargo" value="CARGO" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#ffebee;strokeColor=#c62828;" vertex="1" parent="1">
+          <mxGeometry x="60" y="290" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;top=0;left=0;right=0;bottom=1;" vertex="1" parent="er-cargo">
+          <mxGeometry y="30" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c11" value="🔑 PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;" vertex="1" parent="er-cargo-r1">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c12" value="id (integer)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;" vertex="1" parent="er-cargo-r1">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-cargo">
+          <mxGeometry y="55" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c21" value="" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-cargo-r2">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c22" value="nome (string)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-cargo-r2">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-cargo">
+          <mxGeometry y="80" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c31" value="" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-cargo-r3">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c32" value="descricao (string)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-cargo-r3">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-cargo">
+          <mxGeometry y="105" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c41" value="" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-cargo-r4">
+          <mxGeometry width="40" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-cargo-c42" value="nivelRisco (string)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-cargo-r4">
+          <mxGeometry x="40" width="180" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- COLABORADOR -->
+        <mxCell id="er-colab" value="COLABORADOR" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#ede7f6;strokeColor=#6a1b9a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="190" width="230" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;top=0;left=0;right=0;bottom=1;" vertex="1" parent="er-colab">
+          <mxGeometry y="30" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c11" value="🔑 PK" style="shape=partialRectangle;connectable=0;fillColor=none;fontStyle=1;" vertex="1" parent="er-col-r1">
+          <mxGeometry width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c12" value="id (integer)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r1">
+          <mxGeometry x="50" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-colab">
+          <mxGeometry y="55" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c21" value="" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r2">
+          <mxGeometry width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c22" value="nome (string)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r2">
+          <mxGeometry x="50" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-colab">
+          <mxGeometry y="80" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c31" value="" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r3">
+          <mxGeometry width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c32" value="cpf (string, único)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r3">
+          <mxGeometry x="50" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-colab">
+          <mxGeometry y="105" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c41" value="🔗 FK" style="shape=partialRectangle;connectable=0;fillColor=none;fontStyle=1;" vertex="1" parent="er-col-r4">
+          <mxGeometry width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c42" value="cargoId → CARGO.id" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r4">
+          <mxGeometry x="50" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-colab">
+          <mxGeometry y="130" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c51" value="🔗 FK" style="shape=partialRectangle;connectable=0;fillColor=none;fontStyle=1;" vertex="1" parent="er-col-r5">
+          <mxGeometry width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c52" value="setorId → SETOR.id" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r5">
+          <mxGeometry x="50" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-colab">
+          <mxGeometry y="155" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c61" value="" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r6">
+          <mxGeometry width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c62" value="dataAdmissao (date)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r6">
+          <mxGeometry x="50" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-r7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="er-colab">
+          <mxGeometry y="180" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c71" value="" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r7">
+          <mxGeometry width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="er-col-c72" value="status (enum: Ativo|Inativo)" style="shape=partialRectangle;connectable=0;fillColor=none;" vertex="1" parent="er-col-r7">
+          <mxGeometry x="50" width="180" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Cardinalidade: SETOR → COLABORADOR (1:N) -->
+        <mxCell id="er-rel-sc" value="1" style="edgeStyle=entityRelationEdgeStyle;endArrow=ERmanyToOne;startArrow=ERmandOne;strokeColor=#6a1b9a;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" source="er-setor-r1" target="er-col-r5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Cardinalidade: CARGO → COLABORADOR (1:N) -->
+        <mxCell id="er-rel-cc" value="1" style="edgeStyle=entityRelationEdgeStyle;endArrow=ERmanyToOne;startArrow=ERmandOne;strokeColor=#c62828;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.55;" edge="1" source="er-cargo-r1" target="er-col-r4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- NOTA: Demais relações por texto descritivo -->
+        <mxCell id="er-note" value="RELAÇÕES COMPLETAS&#xa;────────────────────────────────&#xa;SETOR (1) ──── (N) COLABORADOR&#xa;  via colaborador.setorId&#xa;&#xa;CARGO (1) ──── (N) COLABORADOR&#xa;  via colaborador.cargoId&#xa;&#xa;COLABORADOR (1) ── (N) ENTREGA_EPI&#xa;  via entregaEpi.colaboradorId&#xa;&#xa;EPI (1) ──── (N) ENTREGA_EPI&#xa;  via entregaEpi.epiId&#xa;  (regra: subtrai estoque)&#xa;&#xa;COLABORADOR (1) ── (N) ACIDENTE&#xa;  via acidente.colaboradorId&#xa;&#xa;SETOR (1) ──── (N) ACIDENTE&#xa;  via acidente.setorId&#xa;&#xa;COLABORADOR (1) ── (N) EXAME_MEDICO&#xa;  via exameMedico.colaboradorId&#xa;&#xa;COLABORADOR (1) ── (N) PARTICIPACAO&#xa;  via participacao.colaboradorId&#xa;&#xa;TREINAMENTO (1) ─ (N) PARTICIPACAO&#xa;  via participacao.treinamentoId&#xa;&#xa;SETOR (1) ──── (N) INSPECAO&#xa;  via inspecao.setorId" style="text;html=1;strokeColor=#546e7a;fillColor=#eceff1;align=left;verticalAlign=top;spacingLeft=12;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="100" width="400" height="500" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PÁGINA 4 — ROTAS DA API REST
+       ══════════════════════════════════════════════════════════════ -->
+  <diagram name="4. Rotas da API REST" id="api-routes">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title4" value="SafeWork — Mapa de Rotas da API REST (localhost:3000)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a237e;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="1200" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api-table" value="MÉTODO | ROTA | DESCRIÇÃO | STATUS CODE RETORNO" style="text;html=1;strokeColor=#1565c0;fillColor=#e3f2fd;align=center;verticalAlign=middle;fontStyle=1;fontSize=14;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="1500" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- GET routes -->
+        <mxCell id="r-get1" value="GET   /api/colaboradores                   →  Lista todos os colaboradores                         200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="130" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get2" value="GET   /api/colaboradores/:id               →  Retorna colaborador por ID                           200 | 404" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="165" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get3" value="GET   /api/setores                         →  Lista todos os setores                               200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get4" value="GET   /api/cargos                          →  Lista todos os cargos                                200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="235" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get5" value="GET   /api/epis                            →  Lista todos os EPIs                                  200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="270" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get6" value="GET   /api/entregas-epi                    →  Lista todas as entregas de EPI                      200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="305" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get7" value="GET   /api/acidentes                       →  Lista todos os acidentes                            200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get8" value="GET   /api/exames                          →  Lista todos os exames médicos                       200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="375" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get9" value="GET   /api/treinamentos                    →  Lista todos os treinamentos                         200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="410" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get10" value="GET   /api/participacoes                   →  Lista todas as participações em treinamentos        200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="445" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-get11" value="GET   /api/inspecoes                       →  Lista todas as inspeções de segurança               200" style="text;html=1;strokeColor=#2e7d32;fillColor=#e8f5e9;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="480" width="1500" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Relatórios -->
+        <mxCell id="r-rel-hdr" value="RELATÓRIOS ESPECIAIS" style="text;html=1;strokeColor=#e65100;fillColor=#fff3e0;align=center;fontStyle=1;fontSize=13;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="525" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-rel1" value="GET   /api/relatorios/estatisticas         →  Dashboard KPIs (totais, ativos, inaptos, etc.)      200" style="text;html=1;strokeColor=#e65100;fillColor=#fff3e0;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="560" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-rel2" value="GET   /api/relatorios/acidentes            →  Acidentes agrupados por setor                       200" style="text;html=1;strokeColor=#e65100;fillColor=#fff3e0;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="595" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-rel3" value="GET   /api/relatorios/treinamentos         →  Treinamentos pendentes / expirados por colaborador  200" style="text;html=1;strokeColor=#e65100;fillColor=#fff3e0;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="630" width="1500" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- POST/PUT/DELETE -->
+        <mxCell id="r-mut-hdr" value="MUTAÇÃO DE DADOS (POST / PUT / DELETE)" style="text;html=1;strokeColor=#1565c0;fillColor=#e3f2fd;align=center;fontStyle=1;fontSize=13;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="675" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-post" value="POST  /api/{recurso}                       →  Cria novo registro                                  201 | 400 | 500" style="text;html=1;strokeColor=#1565c0;fillColor=#e3f2fd;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="710" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-put" value="PUT   /api/{recurso}/:id                   →  Atualiza registro existente                         200 | 400 | 404 | 500" style="text;html=1;strokeColor=#1565c0;fillColor=#e3f2fd;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="745" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-del" value="DELETE /api/{recurso}/:id                  →  Remove registro (devolve estoque EPI se aplicável)  200 | 400 | 404" style="text;html=1;strokeColor=#1565c0;fillColor=#e3f2fd;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="780" width="1500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-static" value="GET   /**                                  →  Serve arquivos estáticos do /frontend            200 | 404" style="text;html=1;strokeColor=#546e7a;fillColor=#eceff1;align=left;spacingLeft=20;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="815" width="1500" height="30" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PÁGINA 5 — FLUXO DE NAVEGAÇÃO DO FRONTEND
+       ══════════════════════════════════════════════════════════════ -->
+  <diagram name="5. Fluxo Frontend (SPA)" id="frontend-flow">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title5" value="SafeWork — Fluxo de Navegação Frontend (SPA)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a237e;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Início -->
+        <mxCell id="start" value="Usuário acessa&#xa;http://localhost:3000" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1565c0;fontColor=#ffffff;strokeColor=#0d47a1;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="630" y="90" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Server serve index.html -->
+        <mxCell id="serve" value="server.js serve&#xa;frontend/index.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="635" y="210" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- script.js carrega -->
+        <mxCell id="scriptload" value="script.js executa&#xa;init() — carrega dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="635" y="320" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- fetch estatisticas -->
+        <mxCell id="fetchstats" value="fetch('/api/relatorios/estatisticas')&#xa;fetch('/api/relatorios/acidentes')&#xa;fetch('/api/relatorios/treinamentos')" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#ad1457;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="430" width="290" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Dashboard renderizado -->
+        <mxCell id="dashboard-render" value="Dashboard renderizado&#xa;com KPIs e Cards" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="635" y="550" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Menu lateral -->
+        <mxCell id="menu-click" value="Usuário clica em item&#xa;do menu lateral (aside)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#f57f17;" vertex="1" parent="1">
+          <mxGeometry x="620" y="665" width="250" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Módulos -->
+        <mxCell id="mod-colab" value="👥 Colaboradores&#xa;CRUD completo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="810" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-sec" value="🏢 Setores &amp; Cargos&#xa;CRUD + tabelas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="245" y="810" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-epi-v" value="🦺 EPIs &amp; Entregas&#xa;Estoque + Entregas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="810" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-acid" value="🚨 Acidentes&#xa;Registro + Gravidade" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="615" y="810" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-exm" value="🩺 Exames Médicos&#xa;Admissional/Periódico" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="810" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-tre" value="📚 Treinamentos&#xa;NRs + Participações" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="985" y="810" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-ins" value="🔍 Inspeções&#xa;Checklist + Status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="810" width="165" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Flechas -->
+        <mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="start" target="serve" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="serve" target="scriptload" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="scriptload" target="fetchstats" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fetchstats" target="dashboard-render" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="dashboard-render" target="menu-click" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-click" target="mod-colab" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-click" target="mod-sec" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-click" target="mod-epi-v" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f9" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-click" target="mod-acid" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-click" target="mod-exm" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-click" target="mod-tre" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f12" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-click" target="mod-ins" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+</mxfile>

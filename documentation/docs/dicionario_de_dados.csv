@@ -1,0 +1,143 @@
+DICIONÁRIO DE DADOS — SafeWork (Sistema de Saúde e Segurança do Trabalho)
+Versão: 1.0 | Data: 15/06/2026 | Arquitetura: In-Memory / JavaScript POO
+
+===========================================================================
+ENTIDADE: COLABORADOR
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do colaborador
+nome,string,max 150 chars,Sim,—,Texto livre,Nome completo do colaborador
+cpf,string,"11 dígitos (000.000.000-00)",Sim,—,Único no sistema — CPF válido,Cadastro de Pessoa Física (formatado na saída toJSON)
+cargoId,number,integer FK,Sim,—,Referência a CARGO.id existente,Cargo atual do colaborador
+setorId,number,integer FK,Sim,—,Referência a SETOR.id existente,Setor de lotação do colaborador
+dataAdmissao,string,YYYY-MM-DD,Sim,—,Data válida,Data de admissão na empresa
+status,string,enum,Não,'Ativo',"'Ativo' | 'Inativo'",Situação funcional atual do colaborador
+
+===========================================================================
+ENTIDADE: SETOR
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do setor
+nome,string,max 100 chars,Sim,—,Texto livre,Nome do setor (ex: Produção)
+responsavel,string,max 150 chars,Sim,—,Texto livre,Nome do responsável pelo setor
+localizacao,string,max 200 chars,Sim,—,Texto livre,Localização física do setor na empresa
+
+===========================================================================
+ENTIDADE: CARGO
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do cargo
+nome,string,max 100 chars,Sim,—,Texto livre,Nome do cargo (ex: Operador de Torno)
+descricao,string,texto longo,Sim,—,Texto livre,Descrição das atividades e responsabilidades
+nivelRisco,string,enum,Não,'Baixo',"'Baixo' | 'Médio' | 'Alto'",Classificação do risco ocupacional do cargo
+
+===========================================================================
+ENTIDADE: EPI (Equipamento de Proteção Individual)
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do EPI
+nome,string,max 150 chars,Sim,—,Texto livre,Nome do equipamento (ex: Bota de Segurança)
+descricao,string,texto longo,Sim,—,Texto livre,Descrição técnica do equipamento
+certificadoAprovacao,string,max 20 chars,Sim,—,Número CA emitido pelo MTE,Número do Certificado de Aprovação (CA) do Ministério do Trabalho
+validadeCA,string,YYYY-MM-DD,Sim,—,Data válida,Data de vencimento do Certificado de Aprovação
+quantidadeEstoque,number,integer >= 0,Não,0,>= 0 (atualizado automaticamente),Quantidade disponível em estoque (reduz nas entregas; repõe nas devoluções/exclusões)
+
+===========================================================================
+ENTIDADE: ENTREGA_EPI
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do registro de entrega
+colaboradorId,number,integer FK,Sim,—,Referência a COLABORADOR.id existente,Colaborador que recebeu o EPI
+epiId,number,integer FK,Sim,—,Referência a EPI.id existente,EPI que foi entregue
+dataEntrega,string,YYYY-MM-DD,Sim,—,Data válida,Data em que o EPI foi entregue ao colaborador
+quantidade,number,integer >= 1,Não,1,>= 1,Quantidade de unidades entregues (subtrai do estoque)
+validadeUsoDias,number,integer >= 1,Não,180,>= 1,Vida útil do EPI em dias a partir da data de entrega
+dataDevolucao,string|null,YYYY-MM-DD ou null,Não,null,Data válida ou null,Data em que o EPI foi devolvido (nulo se ainda em uso)
+status,string,enum,Não,'Entregue',"'Entregue' | 'Devolvido' | 'Expirado'",Situação atual do EPI entregue (Expirado é calculado automaticamente)
+
+===========================================================================
+ENTIDADE: ACIDENTE
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do registro de acidente
+colaboradorId,number,integer FK,Sim,—,Referência a COLABORADOR.id existente,Colaborador envolvido no acidente
+setorId,number,integer FK,Sim,—,Referência a SETOR.id existente,Setor onde o acidente ocorreu
+dataOcorrencia,string,YYYY-MM-DD,Sim,—,Data válida,Data em que o acidente ocorreu
+descricao,string,texto longo,Sim,—,Texto livre,Descrição detalhada do acidente e circunstâncias
+gravidade,string,enum,Não,'Leve',"'Leve' | 'Moderada' | 'Grave'",Classificação da gravidade do acidente conforme NR-4
+providenciasTomadas,string,texto longo,Não,'',Texto livre,Ações corretivas e preventivas tomadas após o acidente
+
+===========================================================================
+ENTIDADE: EXAME_MEDICO
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do registro de exame
+colaboradorId,number,integer FK,Sim,—,Referência a COLABORADOR.id existente,Colaborador que realizou o exame
+tipoExame,string,enum,Sim,—,"'Admissional' | 'Periódico' | 'Demissional' | 'Retorno ao Trabalho'",Tipo do exame médico conforme NR-7
+dataRealizacao,string,YYYY-MM-DD,Sim,—,Data válida,Data em que o exame foi realizado
+resultado,string,enum,Não,'Apto',"'Apto' | 'Inapto'",Resultado final do exame (laudo médico)
+observacoes,string,texto longo,Não,'',Texto livre,Observações clínicas relevantes do médico examinador
+
+===========================================================================
+ENTIDADE: TREINAMENTO
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único do treinamento
+nome,string,max 200 chars,Sim,—,Texto livre,Nome do treinamento (ex: NR 12 - Segurança em Máquinas)
+descricao,string,texto longo,Sim,—,Texto livre,Ementa e conteúdo programático do treinamento
+cargaHoraria,number,integer >= 1,Não,8,>= 1,Carga horária total do treinamento em horas
+validadeMeses,number,integer >= 1,Não,12,>= 1,Validade do treinamento em meses (para reciclagem)
+
+===========================================================================
+ENTIDADE: PARTICIPACAO_TREINAMENTO
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único da participação
+colaboradorId,number,integer FK,Sim,—,Referência a COLABORADOR.id existente,Colaborador que participou do treinamento
+treinamentoId,number,integer FK,Sim,—,Referência a TREINAMENTO.id existente,Treinamento realizado
+dataRealizacao,string,YYYY-MM-DD,Sim,—,Data válida,Data em que o treinamento foi realizado
+status,string,enum,Não,'Pendente',"'Aprovado' | 'Reprovado' | 'Pendente'",Resultado da participação no treinamento
+
+===========================================================================
+ENTIDADE: INSPECAO
+===========================================================================
+Campo,Tipo JS,Tamanho/Formato,Obrigatório,Valor Padrão,Domínio/Restrição,Descrição
+id,number,integer auto-incremento,Sim,Auto,>= 1 único,Identificador único da inspeção
+setorId,number,integer FK,Sim,—,Referência a SETOR.id existente,Setor inspecionado
+dataInspecao,string,YYYY-MM-DD,Sim,—,Data válida,Data em que a inspeção foi realizada
+itensAvaliados,Array,JSON Array de objetos,Não,[],Array de {nome: string; aprovado: boolean},Lista de itens avaliados e seus resultados (checklist)
+status,string,enum,Não,'Aprovado',"'Aprovado' | 'Reprovado com Pendências'",Status geral da inspeção (calculado automaticamente via definirStatusFinal())
+observacoes,string,texto longo,Não,'',Texto livre,Observações gerais e não conformidades identificadas
+
+===========================================================================
+REGRAS DE NEGÓCIO DOCUMENTADAS
+===========================================================================
+Regra,Entidade Afetada,Descrição
+RN-01,EPI / ENTREGA_EPI,Ao criar uma EntregaEpi o sistema verifica se o EPI existe e se há estoque suficiente. Se insuficiente retorna HTTP 400.
+RN-02,EPI / ENTREGA_EPI,A quantidade do estoque do EPI é decrementada automaticamente ao confirmar uma entrega.
+RN-03,EPI / ENTREGA_EPI,Ao registrar devolução (status → Devolvido) o estoque do EPI é reposto automaticamente.
+RN-04,EPI / ENTREGA_EPI,Ao deletar uma EntregaEpi com status 'Entregue' o estoque do EPI é reposto automaticamente.
+RN-05,ENTREGA_EPI,O status 'Expirado' é calculado automaticamente pelo método estaExpirada() comparando dataEntrega + validadeUsoDias com a data atual.
+RN-06,EPI,O método estaVencido() compara validadeCA com a data de referência para alertar sobre CAs vencidos.
+RN-07,COLABORADOR,O status só aceita os valores 'Ativo' ou 'Inativo'. Qualquer outro valor é rejeitado pelo método atualizarStatus().
+RN-08,INSPECAO,O status da inspeção é definido automaticamente pelo método definirStatusFinal(): se qualquer item avaliado tiver aprovado=false → 'Reprovado com Pendências'.
+RN-09,PARTICIPACAO_TREINAMENTO,O relatório de treinamentos pendentes verifica a validade via calcularProximaReciclagem() e classifica como 'Expirado (Reciclagem Necessária)' quando vencido.
+RN-10,CARGO,nivelRisco impacta na seleção de EPIs obrigatórios e periodicidade de exames (controle manual pelo gestor via dashboard).
+
+===========================================================================
+ENDPOINTS E MAPEAMENTO DE RECURSOS
+===========================================================================
+Recurso URL,Chave Interna (tabela),Classe Modelo,Descrição
+/api/colaboradores,colaboradores,Colaborador,Gestão de colaboradores
+/api/setores,setores,Setor,Gestão de setores
+/api/cargos,cargos,Cargo,Gestão de cargos
+/api/epis,epis,Epi,Gestão de EPIs
+/api/entregas-epi,entregasEpi,EntregaEpi,Controle de entregas de EPI
+/api/acidentes,acidentes,Acidente,Registro de acidentes
+/api/exames,examesMedicos,ExameMedico,Controle de exames médicos
+/api/treinamentos,treinamentos,Treinamento,Gestão de treinamentos
+/api/participacoes,participacoesTreinamentos,ParticipacaoTreinamento,Participações em treinamentos
+/api/inspecoes,inspecoes,Inspecao,Inspeções de segurança
+/api/relatorios/estatisticas,—,Database,Dashboard KPIs consolidados
+/api/relatorios/acidentes,—,Database,Relatório de acidentes por setor
+/api/relatorios/treinamentos,—,Database,Relatório de treinamentos pendentes

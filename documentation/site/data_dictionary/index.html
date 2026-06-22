@@ -1,0 +1,1816 @@
+<!DOCTYPE html><html lang="pt" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação completa do Sistema de Saúde e Segurança do Trabalho SafeWork">
+      
+      
+        <meta name="author" content="Equipe SafeWork">
+      
+      
+        <link rel="canonical" href="http://localhost:8000/data_dictionary/">
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+        <link rel="next" href="../business_rules/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Dicionário de Dados - SafeWork — Documentação Técnica</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dicionario-de-dados" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="SafeWork — Documentação Técnica" class="md-header__button md-logo" aria-label="SafeWork — Documentação Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 17-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9m-6-8L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SafeWork — Documentação Técnica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dicionário de Dados
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue" aria-label="Alternar para modo escuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo escuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="light-blue" aria-label="Alternar para modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Arquitetura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API REST
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Dicionário de Dados
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../business_rules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Regras de Negócio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../accessibility/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Acessibilidade
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SafeWork — Documentação Técnica" class="md-nav__button md-logo" aria-label="SafeWork — Documentação Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 17-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9m-6-8L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"></path></svg>
+
+    </a>
+    SafeWork — Documentação Técnica
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dicionário de Dados
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dicionário de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#convencoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convenções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#colaborador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COLABORADOR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SETOR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cargo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARGO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#epi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entrega_epi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ENTREGA_EPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acidente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACIDENTE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exame_medico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EXAME_MEDICO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#treinamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TREINAMENTO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#participacao_treinamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PARTICIPACAO_TREINAMENTO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INSPECAO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-relacionamentos-modelo-de-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de Relacionamentos (Modelo de Classes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../business_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regras de Negócio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acessibilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#convencoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convenções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#colaborador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COLABORADOR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SETOR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cargo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CARGO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#epi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entrega_epi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ENTREGA_EPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acidente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACIDENTE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exame_medico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EXAME_MEDICO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#treinamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TREINAMENTO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#participacao_treinamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PARTICIPACAO_TREINAMENTO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INSPECAO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrama-de-relacionamentos-modelo-de-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama de Relacionamentos (Modelo de Classes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dicionario-de-dados">Dicionário de Dados<a class="headerlink" href="#dicionario-de-dados" title="Permanent link">¶</a></h1>
+<p>Documentação completa de todas as entidades, campos, tipos e restrições do sistema SafeWork.</p>
+<blockquote>
+<p>O dicionário completo em formato tabular também está disponível em <a href="../dicionario_de_dados.csv"><code>dicionario_de_dados.csv</code></a> (compatível com Excel e Google Sheets).</p>
+</blockquote>
+<hr>
+<h2 id="convencoes">Convenções<a class="headerlink" href="#convencoes" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 PK</td>
+<td>Chave primária (Primary Key)</td>
+</tr>
+<tr>
+<td>🔗 FK</td>
+<td>Chave estrangeira (Foreign Key)</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>Campo obrigatório</td>
+</tr>
+<tr>
+<td>❌</td>
+<td>Campo opcional (tem valor padrão)</td>
+</tr>
+<tr>
+<td><code>Auto</code></td>
+<td>Gerado automaticamente pelo sistema</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="colaborador">COLABORADOR<a class="headerlink" href="#colaborador" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>colaboradores</code> | <strong>Classe</strong>: <code>Colaborador</code> | <strong>Rota</strong>: <code>/api/colaboradores</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>max 150 chars</td>
+<td>Nome completo</td>
+</tr>
+<tr>
+<td><code>cpf</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>11 dígitos, único</td>
+<td>CPF (formatado <code>000.000.000-00</code> no JSON)</td>
+</tr>
+<tr>
+<td>🔗 <code>cargoId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Cargo.id</td>
+<td>Cargo atual</td>
+</tr>
+<tr>
+<td>🔗 <code>setorId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Setor.id</td>
+<td>Setor de lotação</td>
+</tr>
+<tr>
+<td><code>dataAdmissao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td><code>YYYY-MM-DD</code></td>
+<td>Data de admissão</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>❌</td>
+<td><code>'Ativo'</code></td>
+<td><code>'Ativo'</code> | <code>'Inativo'</code></td>
+<td>Situação funcional</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>atualizarStatus(novoStatus)</code> — valida e atualiza status; retorna <code>boolean</code></li>
+<li><code>toJSON()</code> — formata CPF com máscara e retorna objeto serializável</li>
+</ul>
+<hr>
+<h2 id="setor">SETOR<a class="headerlink" href="#setor" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>setores</code> | <strong>Classe</strong>: <code>Setor</code> | <strong>Rota</strong>: <code>/api/setores</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>max 100 chars</td>
+<td>Nome do setor</td>
+</tr>
+<tr>
+<td><code>responsavel</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>max 150 chars</td>
+<td>Nome do responsável</td>
+</tr>
+<tr>
+<td><code>localizacao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>max 200 chars</td>
+<td>Localização física</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>atualizarDados(nome, responsavel, localizacao)</code> — atualiza apenas campos fornecidos</li>
+</ul>
+<hr>
+<h2 id="cargo">CARGO<a class="headerlink" href="#cargo" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>cargos</code> | <strong>Classe</strong>: <code>Cargo</code> | <strong>Rota</strong>: <code>/api/cargos</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>max 100 chars</td>
+<td>Nome do cargo</td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>texto livre</td>
+<td>Atividades e responsabilidades</td>
+</tr>
+<tr>
+<td><code>nivelRisco</code></td>
+<td>enum</td>
+<td>❌</td>
+<td><code>'Baixo'</code></td>
+<td><code>'Baixo'</code> | <code>'Médio'</code> | <code>'Alto'</code></td>
+<td>Risco ocupacional (NR-4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>obterDescricaoCompleta()</code> — retorna string <code>"${nome} (${nivelRisco}) - ${descricao}"</code></li>
+</ul>
+<hr>
+<h2 id="epi">EPI<a class="headerlink" href="#epi" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>epis</code> | <strong>Classe</strong>: <code>Epi</code> | <strong>Rota</strong>: <code>/api/epis</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>max 150 chars</td>
+<td>Nome do equipamento</td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>texto livre</td>
+<td>Especificação técnica</td>
+</tr>
+<tr>
+<td><code>certificadoAprovacao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>Número CA (MTE)</td>
+<td>CA emitido pelo Ministério do Trabalho</td>
+</tr>
+<tr>
+<td><code>validadeCA</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td><code>YYYY-MM-DD</code></td>
+<td>Vencimento do Certificado de Aprovação</td>
+</tr>
+<tr>
+<td><code>quantidadeEstoque</code></td>
+<td>number</td>
+<td>❌</td>
+<td><code>0</code></td>
+<td>inteiro ≥ 0</td>
+<td>Quantidade em estoque (auto-gerenciado)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>atualizarEstoque(quantidade)</code> — soma/subtrai do estoque; não permite negativo; retorna <code>boolean</code></li>
+<li><code>estaVencido(dataReferencia)</code> — compara <code>validadeCA</code> com data de referência; retorna <code>boolean</code></li>
+</ul>
+<hr>
+<h2 id="entrega_epi">ENTREGA_EPI<a class="headerlink" href="#entrega_epi" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>entregasEpi</code> | <strong>Classe</strong>: <code>EntregaEpi</code> | <strong>Rota</strong>: <code>/api/entregas-epi</code></p>
+<div class="admonition warning">
+<p class="admonition-title">Regras especiais</p>
+<p>Criar uma EntregaEpi valida o estoque e decrementa automaticamente.
+Deletar uma EntregaEpi com <code>status='Entregue'</code> repõe o estoque.
+Atualizar para <code>dataDevolucao</code> definida repõe o estoque.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>🔗 <code>colaboradorId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Colaborador.id</td>
+<td>Colaborador que recebeu</td>
+</tr>
+<tr>
+<td>🔗 <code>epiId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Epi.id</td>
+<td>EPI entregue</td>
+</tr>
+<tr>
+<td><code>dataEntrega</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td><code>YYYY-MM-DD</code></td>
+<td>Data da entrega</td>
+</tr>
+<tr>
+<td><code>quantidade</code></td>
+<td>number</td>
+<td>❌</td>
+<td><code>1</code></td>
+<td>inteiro ≥ 1</td>
+<td>Unidades entregues</td>
+</tr>
+<tr>
+<td><code>validadeUsoDias</code></td>
+<td>number</td>
+<td>❌</td>
+<td><code>180</code></td>
+<td>inteiro ≥ 1</td>
+<td>Vida útil em dias</td>
+</tr>
+<tr>
+<td><code>dataDevolucao</code></td>
+<td>string|null</td>
+<td>❌</td>
+<td><code>null</code></td>
+<td><code>YYYY-MM-DD</code> ou <code>null</code></td>
+<td>Data de devolução</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>❌</td>
+<td><code>'Entregue'</code></td>
+<td><code>'Entregue'</code> | <code>'Devolvido'</code> | <code>'Expirado'</code></td>
+<td>Situação atual</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>registrarDevolucao(dataDevolucao)</code> — define <code>dataDevolucao</code> e muda <code>status</code> para <code>'Devolvido'</code></li>
+<li><code>estaExpirada(dataReferencia)</code> — calcula <code>dataEntrega + validadeUsoDias</code> vs. data atual; se expirado define <code>status='Expirado'</code></li>
+</ul>
+<hr>
+<h2 id="acidente">ACIDENTE<a class="headerlink" href="#acidente" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>acidentes</code> | <strong>Classe</strong>: <code>Acidente</code> | <strong>Rota</strong>: <code>/api/acidentes</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>🔗 <code>colaboradorId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Colaborador.id</td>
+<td>Colaborador envolvido</td>
+</tr>
+<tr>
+<td>🔗 <code>setorId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Setor.id</td>
+<td>Setor do acidente</td>
+</tr>
+<tr>
+<td><code>dataOcorrencia</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td><code>YYYY-MM-DD</code></td>
+<td>Data do acidente</td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>texto livre</td>
+<td>Descrição detalhada</td>
+</tr>
+<tr>
+<td><code>gravidade</code></td>
+<td>enum</td>
+<td>❌</td>
+<td><code>'Leve'</code></td>
+<td><code>'Leve'</code> | <code>'Moderada'</code> | <code>'Grave'</code></td>
+<td>Classificação (NR-4)</td>
+</tr>
+<tr>
+<td><code>providenciasTomadas</code></td>
+<td>string</td>
+<td>❌</td>
+<td><code>''</code></td>
+<td>texto livre</td>
+<td>Ações corretivas tomadas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>registrarProvidencias(texto)</code> — valida e define o texto das providências</li>
+</ul>
+<hr>
+<h2 id="exame_medico">EXAME_MEDICO<a class="headerlink" href="#exame_medico" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>examesMedicos</code> | <strong>Classe</strong>: <code>ExameMedico</code> | <strong>Rota</strong>: <code>/api/exames</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>🔗 <code>colaboradorId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Colaborador.id</td>
+<td>Colaborador examinado</td>
+</tr>
+<tr>
+<td><code>tipoExame</code></td>
+<td>enum</td>
+<td>✅</td>
+<td>—</td>
+<td><code>'Admissional'</code> | <code>'Periódico'</code> | <code>'Demissional'</code> | <code>'Retorno ao Trabalho'</code></td>
+<td>Tipo conforme NR-7</td>
+</tr>
+<tr>
+<td><code>dataRealizacao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td><code>YYYY-MM-DD</code></td>
+<td>Data do exame</td>
+</tr>
+<tr>
+<td><code>resultado</code></td>
+<td>enum</td>
+<td>❌</td>
+<td><code>'Apto'</code></td>
+<td><code>'Apto'</code> | <code>'Inapto'</code></td>
+<td>Laudo do exame</td>
+</tr>
+<tr>
+<td><code>observacoes</code></td>
+<td>string</td>
+<td>❌</td>
+<td><code>''</code></td>
+<td>texto livre</td>
+<td>Observações clínicas do médico</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>atualizarResultado(resultado, observacoes)</code> — valida enum e atualiza resultado + observações</li>
+</ul>
+<hr>
+<h2 id="treinamento">TREINAMENTO<a class="headerlink" href="#treinamento" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>treinamentos</code> | <strong>Classe</strong>: <code>Treinamento</code> | <strong>Rota</strong>: <code>/api/treinamentos</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td><code>nome</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>max 200 chars</td>
+<td>Nome (ex: NR 12)</td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td>texto livre</td>
+<td>Ementa / conteúdo</td>
+</tr>
+<tr>
+<td><code>cargaHoraria</code></td>
+<td>number</td>
+<td>❌</td>
+<td><code>8</code></td>
+<td>inteiro ≥ 1</td>
+<td>Horas totais</td>
+</tr>
+<tr>
+<td><code>validadeMeses</code></td>
+<td>number</td>
+<td>❌</td>
+<td><code>12</code></td>
+<td>inteiro ≥ 1</td>
+<td>Validade (para reciclagem)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>calcularProximaReciclagem(dataUltimoTreinamento)</code> — soma <code>validadeMeses</code> à data; retorna <code>YYYY-MM-DD</code></li>
+</ul>
+<hr>
+<h2 id="participacao_treinamento">PARTICIPACAO_TREINAMENTO<a class="headerlink" href="#participacao_treinamento" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>participacoesTreinamentos</code> | <strong>Classe</strong>: <code>ParticipacaoTreinamento</code> | <strong>Rota</strong>: <code>/api/participacoes</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>🔗 <code>colaboradorId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Colaborador.id</td>
+<td>Colaborador participante</td>
+</tr>
+<tr>
+<td>🔗 <code>treinamentoId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Treinamento.id</td>
+<td>Treinamento realizado</td>
+</tr>
+<tr>
+<td><code>dataRealizacao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td><code>YYYY-MM-DD</code></td>
+<td>Data de realização</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>❌</td>
+<td><code>'Pendente'</code></td>
+<td><code>'Aprovado'</code> | <code>'Reprovado'</code> | <code>'Pendente'</code></td>
+<td>Resultado da participação</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>atualizarStatus(novoStatus)</code> — valida enum e atualiza status; retorna <code>boolean</code></li>
+</ul>
+<hr>
+<h2 id="inspecao">INSPECAO<a class="headerlink" href="#inspecao" title="Permanent link">¶</a></h2>
+<p><strong>Tabela interna</strong>: <code>inspecoes</code> | <strong>Classe</strong>: <code>Inspecao</code> | <strong>Rota</strong>: <code>/api/inspecoes</code></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrig.</th>
+<th>Padrão</th>
+<th>Domínio</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔑 <code>id</code></td>
+<td>number</td>
+<td>✅ Auto</td>
+<td>Auto</td>
+<td>≥ 1, único</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>🔗 <code>setorId</code></td>
+<td>number</td>
+<td>✅</td>
+<td>—</td>
+<td>FK → Setor.id</td>
+<td>Setor inspecionado</td>
+</tr>
+<tr>
+<td><code>dataInspecao</code></td>
+<td>string</td>
+<td>✅</td>
+<td>—</td>
+<td><code>YYYY-MM-DD</code></td>
+<td>Data da inspeção</td>
+</tr>
+<tr>
+<td><code>itensAvaliados</code></td>
+<td>Array</td>
+<td>❌</td>
+<td><code>[]</code></td>
+<td><code>[{nome: string, aprovado: boolean}]</code></td>
+<td>Checklist de itens</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>❌</td>
+<td><code>'Aprovado'</code></td>
+<td><code>'Aprovado'</code> | <code>'Reprovado com Pendências'</code></td>
+<td>Status geral (auto-calculado)</td>
+</tr>
+<tr>
+<td><code>observacoes</code></td>
+<td>string</td>
+<td>❌</td>
+<td><code>''</code></td>
+<td>texto livre</td>
+<td>Não conformidades identificadas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métodos da classe:</strong></p>
+<ul>
+<li><code>adicionarItemAvaliado(nomeItem, aprovado)</code> — adiciona item ao array e recalcula status</li>
+<li><code>definirStatusFinal()</code> — se qualquer item tiver <code>aprovado=false</code> → <code>'Reprovado com Pendências'</code></li>
+</ul>
+<hr>
+<h2 id="diagrama-de-relacionamentos-modelo-de-classes">Diagrama de Relacionamentos (Modelo de Classes)<a class="headerlink" href="#diagrama-de-relacionamentos-modelo-de-classes" title="Permanent link">¶</a></h2>
+<pre class="mermaid"><code>classDiagram
+    %% Relações de Associação e Agregação
+    Setor "1" o-- "*" Colaborador : possui
+    Cargo "1" o-- "*" Colaborador : exerce
+    Colaborador "1" -- "*" EntregaEpi : recebe
+    Epi "1" -- "*" EntregaEpi : entregue em
+    Colaborador "1" -- "*" Acidente : envolvido em
+    Setor "1" -- "*" Acidente : ocorre no
+    Colaborador "1" -- "*" ExameMedico : realiza
+    Setor "1" -- "*" Inspecao : auditado em
+    Colaborador "1" -- "*" ParticipacaoTreinamento : realiza
+    Treinamento "1" -- "*" ParticipacaoTreinamento : possui
+
+    class Colaborador {
+        -String id
+        -String nome
+        -String cpf
+        -String cargoId
+        -String setorId
+        -Date dataAdmissao
+        -String status
+        +atualizarStatus(novoStatus) boolean
+        +toJSON() Object
+    }
+
+    class Cargo {
+        -String id
+        -String nome
+        -String descricao
+        -String nivelRisco
+        +obterDescricaoCompleta() String
+    }
+
+    class Setor {
+        -String id
+        -String nome
+        -String responsavel
+        -String localizacao
+        +atualizarDados(nome, responsavel, localizacao) void
+    }
+
+    class Epi {
+        -String id
+        -String nome
+        -String descricao
+        -String certificadoAprovacao
+        -Date validadeCA
+        -int quantidadeEstoque
+        +atualizarEstoque(quantidade) boolean
+        +estaVencido(dataReferencia) boolean
+    }
+
+    class EntregaEpi {
+        -String id
+        -String colaboradorId
+        -String epiId
+        -Date dataEntrega
+        -int quantidade
+        -int validadeUsoDias
+        -Date dataDevolucao
+        -String status
+        +registrarDevolucao(dataDevolucao) boolean
+        +estaExpirada(dataReferencia) boolean
+    }
+
+    class Acidente {
+        -String id
+        -String colaboradorId
+        -String setorId
+        -Date dataOcorrencia
+        -String descricao
+        -String gravidade
+        -String providenciasTomadas
+        +registrarProvidencias(texto) boolean
+    }
+
+    class ExameMedico {
+        -String id
+        -String colaboradorId
+        -String tipoExame
+        -Date dataRealizacao
+        -String resultado
+        -String observacoes
+        +atualizarResultado(resultado, observacoes) boolean
+    }
+
+    class Inspecao {
+        -String id
+        -String setorId
+        -Date dataInspecao
+        -Array itensAvaliados
+        -String status
+        -String observacoes
+        +adicionarItemAvaliado(nomeItem, aprovado) boolean
+        +definirStatusFinal() String
+    }
+
+    class Treinamento {
+        -String id
+        -String nome
+        -String descricao
+        -int cargaHoraria
+        -int validadeMeses
+        +calcularProximaReciclagem(dataUltimoTreinamento) String
+    }
+
+    class ParticipacaoTreinamento {
+        -String id
+        -String colaboradorId
+        -String treinamentoId
+        -Date dataRealizacao
+        -String status
+        +atualizarStatus(novoStatus) boolean
+    }</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 SafeWork — Sistema de Controle de Saúde e Segurança do Trabalho
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="http://localhost:3000" target="_blank" rel="noopener" title="SafeWork App" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 0c4.6 0 9.2 1 13.4 2.9l188.4 79.9c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0C57.3 420.7 16.6 239.2 16.1 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0m0 66.8v378.1c138-66.8 175.1-214.8 176-303.4L256 66.9z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotate", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mermaid-tools.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

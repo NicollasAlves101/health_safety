@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeWork — Documentação Técnica</title>
+  <meta name="description" content="Documentação técnica completa do Sistema SafeWork de Saúde e Segurança do Trabalho">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #3f51b5;
+      --primary-dark: #1a237e;
+      --accent: #448aff;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --sidebar-bg: #1a237e;
+      --sidebar-text: #e8eaf6;
+      --sidebar-active: #448aff;
+      --text: #212121;
+      --text-secondary: #616161;
+      --border: #e0e0e0;
+      --code-bg: #f5f5f5;
+      --warning-bg: #fff8e1;
+      --warning-border: #ffc107;
+      --info-bg: #e3f2fd;
+      --info-border: #2196f3;
+      --success-bg: #e8f5e9;
+      --success-border: #4caf50;
+      --danger-bg: #fce4ec;
+      --danger-border: #f44336;
+      --sidebar-width: 280px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-brand {
+      padding: 24px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .sidebar-brand h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .sidebar-brand p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+    }
+    .sidebar-nav { padding: 16px 0; flex: 1; }
+    .nav-section { padding: 8px 20px 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      color: var(--sidebar-text);
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.3); }
+    .nav-item.active { background: rgba(68,138,255,0.2); border-left-color: var(--sidebar-active); color: #fff; font-weight: 500; }
+    .nav-item .icon { font-size: 1.1rem; width: 22px; text-align: center; }
+
+    /* ── CONTENT ── */
+    .content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      min-width: 0;
+    }
+    .content-header {
+      background: var(--primary-dark);
+      color: white;
+      padding: 40px 60px 40px;
+    }
+    .content-header .page-title { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+    .content-header .page-subtitle { font-size: 1rem; opacity: 0.7; }
+
+    .content-body { padding: 40px 60px; max-width: 960px; }
+
+    /* ── TYPOGRAPHY ── */
+    h2 { font-size: 1.5rem; font-weight: 600; margin: 40px 0 16px; color: var(--primary-dark); border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 12px; color: var(--primary); }
+    h4 { font-size: 1rem; font-weight: 600; margin: 20px 0 8px; color: var(--text); }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 24px; }
+    li { margin-bottom: 6px; }
+    strong { font-weight: 600; color: var(--primary-dark); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── CODE ── */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.85em;
+      color: #c62828;
+    }
+    pre {
+      background: #1a237e;
+      color: #e8eaf6;
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+      margin: 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    pre code { background: none; border: none; color: inherit; padding: 0; font-size: inherit; }
+
+    /* ── TABLES ── */
+    .table-wrapper { overflow-x: auto; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { background: var(--primary); color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    tr:hover td { background: #f5f5f5; }
+
+    /* ── ADMONITIONS ── */
+    .admonition { border-left: 4px solid; border-radius: 4px; padding: 16px 20px; margin: 16px 0; }
+    .admonition-title { font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .admonition.info { background: var(--info-bg); border-color: var(--info-border); }
+    .admonition.info .admonition-title { color: #1565c0; }
+    .admonition.warning { background: var(--warning-bg); border-color: var(--warning-border); }
+    .admonition.warning .admonition-title { color: #e65100; }
+    .admonition.success { background: var(--success-bg); border-color: var(--success-border); }
+    .admonition.success .admonition-title { color: #2e7d32; }
+    .admonition.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+    .admonition.danger .admonition-title { color: #c62828; }
+
+    /* ── BADGE ── */
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+    .badge-green { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .badge-red { background: #fce4ec; color: #c62828; border: 1px solid #f48fb1; }
+    .badge-blue { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+    .badge-orange { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+    .badge-purple { background: #ede7f6; color: #6a1b9a; border: 1px solid #ce93d8; }
+
+    /* ── CARDS ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card h3 { margin-top: 0; font-size: 1rem; }
+    .card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0; }
+
+    /* ── SECTION VIEWS ── */
+    .section { display: none; animation: fadeIn 0.3s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .sidebar { width: 100%; position: relative; height: auto; }
+      .content { margin-left: 0; }
+      .content-body { padding: 24px 20px; }
+      .content-header { padding: 24px 20px; }
+    }
+
+    /* ── FOOTER ── */
+    .doc-footer { margin-top: 60px; padding: 24px 0; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" role="navigation" aria-label="Documentação">
+    <div class="sidebar-brand">
+      <h1>🛡️ SafeWork</h1>
+      <p>Documentação Técnica v1.0</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Início</div>
+      <div class="nav-item active" onclick="showSection('home')" role="button" tabindex="0">
+        <span class="icon">🏠</span> Visão Geral
+      </div>
+      <div class="nav-section">Documentação</div>
+      <div class="nav-item" onclick="showSection('architecture')" role="button" tabindex="0">
+        <span class="icon">🏗️</span> Arquitetura
+      </div>
+      <div class="nav-item" onclick="showSection('api')" role="button" tabindex="0">
+        <span class="icon">🔌</span> API REST
+      </div>
+      <div class="nav-item" onclick="showSection('data-dict')" role="button" tabindex="0">
+        <span class="icon">📖</span> Dicionário de Dados
+      </div>
+      <div class="nav-item" onclick="showSection('rules')" role="button" tabindex="0">
+        <span class="icon">⚖️</span> Regras de Negócio
+      </div>
+      <div class="nav-item" onclick="showSection('accessibility')" role="button" tabindex="0">
+        <span class="icon">♿</span> Acessibilidade
+      </div>
+      <div class="nav-section">Arquivos</div>
+      <div class="nav-item" onclick="window.open('safework_diagrams.drawio')" role="button" tabindex="0">
+        <span class="icon">📐</span> Diagrama Draw.io
+      </div>
+      <div class="nav-item" onclick="window.open('dicionario_de_dados.csv')" role="button" tabindex="0">
+        <span class="icon">📊</span> Dicionário CSV
+      </div>
+      <div class="nav-item" onclick="window.open('http://localhost:3000')" role="button" tabindex="0">
+        <span class="icon">🚀</span> Abrir Aplicação
+      </div>
+    </nav>
+  </aside>
+
+  <main class="content" role="main">
+
+    <!-- ══════════════ HOME ══════════════ -->
+    <section id="home" class="section active">
+      <div class="content-header">
+        <div class="page-title">🛡️ SafeWork — Documentação Técnica</div>
+        <div class="page-subtitle">Sistema de Controle de Saúde e Segurança do Trabalho | v1.0 | 2026</div>
+      </div>
+      <div class="content-body">
+        <h2>O que é o SafeWork?</h2>
+        <p>O <strong>SafeWork</strong> é uma aplicação web SPA (Single Page Application) que digitaliza o controle de SST, substituindo planilhas por um dashboard interativo centralizado. Desenvolvido com <strong>JavaScript puro</strong>, sem frameworks.</p>
+
+        <div class="card-grid">
+          <div class="card"><h3>📊 Dashboard</h3><p>KPIs em tempo real: colaboradores, EPIs, acidentes, exames, treinamentos e inspeções.</p></div>
+          <div class="card"><h3>👥 Colaboradores</h3><p>CRUD completo com vínculo a cargo e setor. Controle de status ativo/inativo.</p></div>
+          <div class="card"><h3>🦺 EPIs</h3><p>Controle de estoque automatizado. Alertas de CA vencido e entregas expiradas.</p></div>
+          <div class="card"><h3>🚨 Acidentes</h3><p>Registro com gravidade e providências. Relatório por setor.</p></div>
+          <div class="card"><h3>📚 Treinamentos</h3><p>Controle de NRs com cálculo automático de reciclagem por colaborador.</p></div>
+          <div class="card"><h3>♿ Acessibilidade</h3><p>WCAG 2.1 AA: temas claro/escuro/alto contraste, fonte ajustável, WAI-ARIA completo.</p></div>
+        </div>
+
+        <h2>Início Rápido</h2>
+        <pre><code># Iniciar o servidor
+node backend/server.js
+
+# Acesse em:
+http://localhost:3000
+
+# Executar testes
+node backend/test.js</code></pre>
+
+        <div class="admonition info">
+          <div class="admonition-title">ℹ️ Sem dependências externas</div>
+          <p>O projeto usa apenas módulos nativos do Node.js. Nenhum <code>npm install</code> é necessário.</p>
+        </div>
+        <div class="admonition warning">
+          <div class="admonition-title">⚠️ Armazenamento in-memory</div>
+          <p>Os dados são mantidos em RAM. Reiniciar o servidor reinicia os dados com os registros de exemplo.</p>
+        </div>
+
+        <h2>Arquivos de Documentação</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Arquivo</th><th>Tipo</th><th>Como Abrir</th></tr></thead>
+            <tbody>
+              <tr><td><code>safework_diagrams.drawio</code></td><td>5 Diagramas (Arquitetura, Classes, ER, API, Fluxo)</td><td><a href="https://app.diagrams.net" target="_blank">app.diagrams.net</a> → File → Open from Device</td></tr>
+              <tr><td><code>dicionario_de_dados.csv</code></td><td>Dicionário completo de 10 entidades</td><td>Excel ou <a href="https://sheets.google.com" target="_blank">Google Sheets</a> → Importar</td></tr>
+              <tr><td><code>README.md</code></td><td>Documentação Markdown completa</td><td>Qualquer editor Markdown ou GitHub</td></tr>
+              <tr><td><code>docs/index.html</code></td><td>Esta documentação HTML navegável</td><td>Abrir diretamente no navegador</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ ARQUITETURA ══════════════ -->
+    <section id="architecture" class="section">
+      <div class="content-header">
+        <div class="page-title">🏗️ Arquitetura do Sistema</div>
+        <div class="page-subtitle">Estrutura de camadas, separação frontend/backend e padrões adotados</div>
+      </div>
+      <div class="content-body">
+        <h2>Visão Geral das Camadas</h2>
+        <pre><code>┌─────────────────────────────────────────────┐
+│          CAMADA DE APRESENTAÇÃO              │
+│  frontend/index.html                        │
+│  frontend/css/style.css                     │
+│  frontend/views/js/script.js (SPA)          │
+└─────────────────────────────────────────────┘
+                  ↕ HTTP/REST fetch()
+┌─────────────────────────────────────────────┐
+│            CAMADA DE CONTROLE               │
+│  backend/server.js (http nativo — :3000)    │
+│  backend/controllers/ApiController.js       │
+└─────────────────────────────────────────────┘
+                  ↕ Chamadas de método
+┌─────────────────────────────────────────────┐
+│             CAMADA DE DADOS                 │
+│  backend/models/Database.js (in-memory)     │
+│  backend/models/*.js (10 classes POO)       │
+└─────────────────────────────────────────────┘</code></pre>
+
+        <h2>Estrutura de Arquivos</h2>
+        <pre><code>healt_safety/
+├── backend/
+│   ├── server.js               # HTTP nativo + roteamento
+│   ├── test.js                 # Testes unitários manuais
+│   ├── controllers/
+│   │   └── ApiController.js   # CRUD genérico + negócio
+│   └── models/
+│       ├── Database.js         # In-memory store + relatórios
+│       ├── Colaborador.js
+│       ├── Setor.js
+│       ├── Cargo.js
+│       ├── Epi.js
+│       ├── EntregaEpi.js
+│       ├── Acidente.js
+│       ├── ExameMedico.js
+│       ├── Treinamento.js
+│       ├── ParticipacaoTreinamento.js
+│       └── Inspecao.js
+├── frontend/
+│   ├── index.html
+│   ├── css/style.css
+│   └── views/js/script.js
+└── documentation/
+    ├── README.md
+    ├── safework_diagrams.drawio
+    ├── dicionario_de_dados.csv
+    └── docs/index.html   ← Esta página</code></pre>
+
+        <h2>Módulos Internos do script.js</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Módulo</th><th>Responsabilidade</th></tr></thead>
+            <tbody>
+              <tr><td><strong>UIController</strong></td><td>Gerencia tema (claro/escuro/alto contraste), fonte, sidebar toggle, acessibilidade</td></tr>
+              <tr><td><strong>DashboardModule</strong></td><td>Busca estatísticas via <code>/api/relatorios/*</code> e renderiza KPIs</td></tr>
+              <tr><td><strong>ColaboradoresModule</strong></td><td>CRUD de colaboradores com formulário modal</td></tr>
+              <tr><td><strong>SetoresCargosModule</strong></td><td>CRUD de setores e cargos em abas</td></tr>
+              <tr><td><strong>EpisModule</strong></td><td>CRUD de EPIs + registro de entregas e devoluções</td></tr>
+              <tr><td><strong>AcidentesModule</strong></td><td>Registro e listagem de acidentes</td></tr>
+              <tr><td><strong>ExamesModule</strong></td><td>CRUD de exames médicos</td></tr>
+              <tr><td><strong>TreinamentosModule</strong></td><td>CRUD de treinamentos + participações</td></tr>
+              <tr><td><strong>InspecoesModule</strong></td><td>Inspeções com checklist de itens</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Stack Técnica</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Camada</th><th>Tecnologia</th><th>Justificativa</th></tr></thead>
+            <tbody>
+              <tr><td>Backend Runtime</td><td>Node.js (JS puro)</td><td>Sem dependências, sem frameworks</td></tr>
+              <tr><td>Servidor HTTP</td><td><code>node:http</code> nativo</td><td>Zero dependências externas</td></tr>
+              <tr><td>Frontend</td><td>HTML5 + CSS3 + JS ES6+</td><td>Sem frameworks conforme requisito</td></tr>
+              <tr><td>Layout</td><td>CSS Grid + Flexbox</td><td>Responsividade sem bibliotecas</td></tr>
+              <tr><td>Armazenamento</td><td>In-Memory (Arrays JS)</td><td>Sem banco de dados conforme requisito</td></tr>
+              <tr><td>Padrão OO</td><td>POO com Classes ES6</td><td>Encapsulamento e métodos de negócio</td></tr>
+              <tr><td>Acessibilidade</td><td>WCAG 2.1 AA + WAI-ARIA</td><td>Conformidade W3C</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ API ══════════════ -->
+    <section id="api" class="section">
+      <div class="content-header">
+        <div class="page-title">🔌 API REST</div>
+        <div class="page-subtitle">Referência completa de todos os endpoints | Base URL: http://localhost:3000</div>
+      </div>
+      <div class="content-body">
+        <h2>Padrão RESTful</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Método</th><th>Padrão</th><th>Ação</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/{recurso}</code></td><td>Lista todos</td></tr>
+              <tr><td><span class="badge badge-green">GET</span></td><td><code>/api/{recurso}/:id</code></td><td>Busca por ID</td></tr>
+              <tr><td><span class="badge badge-blue">POST</span></td><td><code>/api/{recurso}</code></td><td>Cria novo</td></tr>
+              <tr><td><span class="badge badge-orange">PUT</span></td><td><code>/api/{recurso}/:id</code></td><td>Atualiza existente</td></tr>
+              <tr><td><span class="badge badge-red">DELETE</span></td><td><code>/api/{recurso}/:id</code></td><td>Remove</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Recursos Disponíveis</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Rota</th><th>Recurso</th><th>Observação</th></tr></thead>
+            <tbody>
+              <tr><td><code>/api/colaboradores</code></td><td>Colaboradores</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/setores</code></td><td>Setores</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/cargos</code></td><td>Cargos</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/epis</code></td><td>EPIs</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/entregas-epi</code></td><td>Entregas de EPI</td><td>⚠️ Valida e gerencia estoque automaticamente</td></tr>
+              <tr><td><code>/api/acidentes</code></td><td>Acidentes</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/exames</code></td><td>Exames Médicos</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/treinamentos</code></td><td>Treinamentos</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/participacoes</code></td><td>Participações</td><td>CRUD completo</td></tr>
+              <tr><td><code>/api/inspecoes</code></td><td>Inspeções</td><td>CRUD completo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Relatórios Especiais</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Rota</th><th>Descrição</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /api/relatorios/estatisticas</code></td><td>KPIs consolidados para o dashboard (totais, ativos, inaptos, CAs vencidos, etc.)</td></tr>
+              <tr><td><code>GET /api/relatorios/acidentes</code></td><td>Acidentes agrupados por setor com dados do colaborador</td></tr>
+              <tr><td><code>GET /api/relatorios/treinamentos</code></td><td>Treinamentos pendentes / expirados por colaborador ativo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Exemplo de Resposta — Estatísticas</h2>
+        <pre><code>GET /api/relatorios/estatisticas
+
+{
+  "colaboradores": { "total": 5, "ativos": 4, "inativos": 1 },
+  "epis": { "totalTipos": 4, "totalEstoque": 192, "caVencidos": 1 },
+  "entregas": { "total": 4, "expiradas": 1 },
+  "acidentes": { "total": 2, "graves": 0 },
+  "exames": { "total": 4, "inaptos": 0 },
+  "inspecoes": { "total": 2, "aprovadas": 1, "reprovadasComPendencia": 1 },
+  "treinamentos": { "totalTipos": 3, "participacoesAprovadas": 3, "participacoesPendentes": 1 }
+}</code></pre>
+
+        <h2>Códigos HTTP de Retorno</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Código</th><th>Significado</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-green">200</span></td><td>Operação realizada com sucesso</td></tr>
+              <tr><td><span class="badge badge-green">201</span></td><td>Registro criado com sucesso</td></tr>
+              <tr><td><span class="badge badge-orange">400</span></td><td>Dados inválidos (ex: estoque insuficiente, JSON malformado)</td></tr>
+              <tr><td><span class="badge badge-orange">404</span></td><td>Recurso não encontrado</td></tr>
+              <tr><td><span class="badge badge-orange">405</span></td><td>Método HTTP não suportado</td></tr>
+              <tr><td><span class="badge badge-red">500</span></td><td>Erro interno do servidor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ DICIONÁRIO ══════════════ -->
+    <section id="data-dict" class="section">
+      <div class="content-header">
+        <div class="page-title">📖 Dicionário de Dados</div>
+        <div class="page-subtitle">10 entidades com todos os campos, tipos, restrições e métodos</div>
+      </div>
+      <div class="content-body">
+        <div class="admonition info">
+          <div class="admonition-title">ℹ️ Arquivo CSV disponível</div>
+          <p>O dicionário completo também está em <code>dicionario_de_dados.csv</code> — compatível com Excel e Google Sheets.</p>
+        </div>
+
+        <h2>COLABORADOR</h2>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Padrão</th><th>Domínio</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td>🔑 <code>id</code></td><td>number</td><td>✅ Auto</td><td>Auto</td><td>≥ 1, único</td><td>Identificador único</td></tr>
+            <tr><td><code>nome</code></td><td>string</td><td>✅</td><td>—</td><td>max 150 chars</td><td>Nome completo</td></tr>
+            <tr><td><code>cpf</code></td><td>string</td><td>✅</td><td>—</td><td>11 dígitos, único</td><td>CPF (formatado na saída)</td></tr>
+            <tr><td>🔗 <code>cargoId</code></td><td>number FK</td><td>✅</td><td>—</td><td>→ Cargo.id</td><td>Cargo atual</td></tr>
+            <tr><td>🔗 <code>setorId</code></td><td>number FK</td><td>✅</td><td>—</td><td>→ Setor.id</td><td>Setor de lotação</td></tr>
+            <tr><td><code>dataAdmissao</code></td><td>string</td><td>✅</td><td>—</td><td>YYYY-MM-DD</td><td>Data de admissão</td></tr>
+            <tr><td><code>status</code></td><td>enum</td><td>❌</td><td>'Ativo'</td><td>'Ativo' | 'Inativo'</td><td>Situação funcional</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>SETOR</h2>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Domínio</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td>🔑 <code>id</code></td><td>number</td><td>✅ Auto</td><td>≥ 1, único</td><td>Identificador único</td></tr>
+            <tr><td><code>nome</code></td><td>string</td><td>✅</td><td>max 100 chars</td><td>Nome do setor</td></tr>
+            <tr><td><code>responsavel</code></td><td>string</td><td>✅</td><td>max 150 chars</td><td>Nome do responsável</td></tr>
+            <tr><td><code>localizacao</code></td><td>string</td><td>✅</td><td>max 200 chars</td><td>Localização física</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>CARGO</h2>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Padrão</th><th>Domínio</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td>🔑 <code>id</code></td><td>number</td><td>✅ Auto</td><td>Auto</td><td>≥ 1</td><td>Identificador único</td></tr>
+            <tr><td><code>nome</code></td><td>string</td><td>✅</td><td>—</td><td>max 100 chars</td><td>Nome do cargo</td></tr>
+            <tr><td><code>descricao</code></td><td>string</td><td>✅</td><td>—</td><td>texto livre</td><td>Atividades</td></tr>
+            <tr><td><code>nivelRisco</code></td><td>enum</td><td>❌</td><td>'Baixo'</td><td>'Baixo' | 'Médio' | 'Alto'</td><td>Risco ocupacional (NR-4)</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>EPI</h2>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Padrão</th><th>Domínio</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td>🔑 <code>id</code></td><td>number</td><td>✅ Auto</td><td>Auto</td><td>≥ 1</td><td>Identificador único</td></tr>
+            <tr><td><code>nome</code></td><td>string</td><td>✅</td><td>—</td><td>max 150</td><td>Nome do equipamento</td></tr>
+            <tr><td><code>descricao</code></td><td>string</td><td>✅</td><td>—</td><td>texto livre</td><td>Especificação técnica</td></tr>
+            <tr><td><code>certificadoAprovacao</code></td><td>string</td><td>✅</td><td>—</td><td>Número CA</td><td>CA emitido pelo MTE</td></tr>
+            <tr><td><code>validadeCA</code></td><td>string</td><td>✅</td><td>—</td><td>YYYY-MM-DD</td><td>Vencimento do CA</td></tr>
+            <tr><td><code>quantidadeEstoque</code></td><td>number</td><td>❌</td><td>0</td><td>inteiro ≥ 0</td><td>Estoque (auto-gerenciado)</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>ENTREGA_EPI</h2>
+        <div class="admonition warning">
+          <div class="admonition-title">⚠️ Regras especiais de estoque</div>
+          <p>Criar valida e decrementa estoque. Devolver ou Deletar (status Entregue) repõe estoque.</p>
+        </div>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Padrão</th><th>Domínio</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td>🔑 <code>id</code></td><td>number</td><td>✅ Auto</td><td>Auto</td><td>≥ 1</td><td>Identificador único</td></tr>
+            <tr><td>🔗 <code>colaboradorId</code></td><td>number FK</td><td>✅</td><td>—</td><td>→ Colaborador.id</td><td>Quem recebeu</td></tr>
+            <tr><td>🔗 <code>epiId</code></td><td>number FK</td><td>✅</td><td>—</td><td>→ Epi.id</td><td>EPI entregue</td></tr>
+            <tr><td><code>dataEntrega</code></td><td>string</td><td>✅</td><td>—</td><td>YYYY-MM-DD</td><td>Data da entrega</td></tr>
+            <tr><td><code>quantidade</code></td><td>number</td><td>❌</td><td>1</td><td>inteiro ≥ 1</td><td>Unidades entregues</td></tr>
+            <tr><td><code>validadeUsoDias</code></td><td>number</td><td>❌</td><td>180</td><td>inteiro ≥ 1</td><td>Vida útil em dias</td></tr>
+            <tr><td><code>dataDevolucao</code></td><td>string|null</td><td>❌</td><td>null</td><td>YYYY-MM-DD ou null</td><td>Data de devolução</td></tr>
+            <tr><td><code>status</code></td><td>enum</td><td>❌</td><td>'Entregue'</td><td>'Entregue' | 'Devolvido' | 'Expirado'</td><td>Situação (Expirado = auto-calculado)</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>ACIDENTE · EXAME_MEDICO · TREINAMENTO · PARTICIPACAO · INSPECAO</h2>
+        <p>Consulte o arquivo <a href="dicionario_de_dados.csv">dicionario_de_dados.csv</a> para as tabelas completas de todas as entidades, ou a seção de <a href="#" onclick="showSection('data-dict')">Dicionário de Dados</a> no README.md.</p>
+
+        <h2>Relacionamentos</h2>
+        <pre><code>CARGO ──1:N──► COLABORADOR ◄──N:1── SETOR
+                   │
+       ┌───────────┼───────────────────┐
+       │           │                   │
+       ▼           ▼                   ▼
+ ENTREGA_EPI  EXAME_MEDICO    PARTICIPACAO_TREINAMENTO
+   │                                   │
+   ▼                                   ▼
+  EPI                            TREINAMENTO
+
+SETOR ──1:N──► ACIDENTE
+SETOR ──1:N──► INSPECAO</code></pre>
+      </div>
+    </section>
+
+    <!-- ══════════════ REGRAS ══════════════ -->
+    <section id="rules" class="section">
+      <div class="content-header">
+        <div class="page-title">⚖️ Regras de Negócio</div>
+        <div class="page-subtitle">10 regras implementadas no sistema</div>
+      </div>
+      <div class="content-body">
+        <h2>RN-01 — Validação de Estoque na Entrega</h2>
+        <p>Antes de criar uma <code>EntregaEpi</code>, o sistema verifica se o EPI existe e se há estoque suficiente.</p>
+        <div class="admonition danger"><div class="admonition-title">❌ HTTP 400 se inválido</div><p>"EPI selecionado não existe." ou "Estoque insuficiente para este EPI. Disponível: X"</p></div>
+
+        <h2>RN-02 — Decremento Automático de Estoque</h2>
+        <p>Ao confirmar entrega: <code>epi.atualizarEstoque(-quantidade)</code>. Nunca permite estoque negativo.</p>
+
+        <h2>RN-03 — Reposição de Estoque na Devolução</h2>
+        <p>Ao atualizar EntregaEpi com <code>dataDevolucao</code>: repõe <code>entrega.quantidade</code> ao estoque do EPI e define <code>status='Devolvido'</code>.</p>
+
+        <h2>RN-04 — Reposição de Estoque ao Deletar</h2>
+        <p>Deletar EntregaEpi com <code>status='Entregue'</code>: repõe estoque antes de remover. Status 'Devolvido'/'Expirado' não causam reposição.</p>
+
+        <h2>RN-05 — Cálculo Automático de "Expirado"</h2>
+        <pre><code>dataLimite = dataEntrega + (validadeUsoDias × 86400000ms)
+Se dataLimite &lt; new Date() → status = 'Expirado'</code></pre>
+
+        <h2>RN-06 — Alerta de CA Vencido</h2>
+        <p>O método <code>Epi.estaVencido()</code> compara <code>validadeCA</code> com a data atual. Usado no dashboard para exibir alertas de conformidade.</p>
+
+        <h2>RN-07 — Validação de Status do Colaborador</h2>
+        <p>O campo <code>status</code> só aceita <code>'Ativo'</code> ou <code>'Inativo'</code>. O método <code>atualizarStatus()</code> ignora e retorna <code>false</code> para outros valores.</p>
+
+        <h2>RN-08 — Status Automático de Inspeção</h2>
+        <p>Método <code>definirStatusFinal()</code>: se qualquer item tiver <code>aprovado=false</code> → <code>'Reprovado com Pendências'</code>; caso contrário → <code>'Aprovado'</code>.</p>
+
+        <h2>RN-09 — Cálculo de Reciclagem de Treinamentos</h2>
+        <pre><code>proximaReciclagem = dataRealizacao + validadeMeses
+Se proxima &lt; hoje → "Expirado (Reciclagem Necessária)"
+Se nunca realizou → "Pendente"
+Se status Reprovado → "Reprovado (Refazer)"</code></pre>
+
+        <h2>RN-10 — Nível de Risco e Periodicidade</h2>
+        <p>O campo <code>nivelRisco</code> do cargo orienta o gestor sobre EPIs obrigatórios e periodicidade de exames: Baixo (2 anos) · Médio (1 ano) · Alto (6 meses). Controle manual pelo dashboard.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ ACESSIBILIDADE ══════════════ -->
+    <section id="accessibility" class="section">
+      <div class="content-header">
+        <div class="page-title">♿ Acessibilidade</div>
+        <div class="page-subtitle">Conformidade WCAG 2.1 AA e WAI-ARIA completo</div>
+      </div>
+      <div class="content-body">
+        <div class="admonition success">
+          <div class="admonition-title">✅ Conformidade WCAG 2.1 AA</div>
+          <p>O SafeWork atende todos os critérios de nível A e AA das diretrizes de acessibilidade do W3C.</p>
+        </div>
+
+        <h2>Funcionalidades de Acessibilidade</h2>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Funcionalidade</th><th>Como Ativar</th><th>Critério WCAG</th></tr></thead>
+          <tbody>
+            <tr><td>Tema Escuro</td><td>Botão "🌙 Tema Escuro" no header</td><td>1.4.3 Contraste</td></tr>
+            <tr><td>Alto Contraste</td><td>Botão "🌓 Alto Contraste" no header</td><td>1.4.3 (AAA — 7:1+)</td></tr>
+            <tr><td>Aumentar Fonte (A+)</td><td>Botão A+ no header (até 22px)</td><td>1.4.4 Redimensionar</td></tr>
+            <tr><td>Diminuir Fonte (A-)</td><td>Botão A- no header (mín 14px)</td><td>1.4.4 Redimensionar</td></tr>
+            <tr><td>Menu retrátil</td><td>Botão ☰ no header ou × no aside</td><td>1.4.10 Reflow</td></tr>
+            <tr><td>Skip Link</td><td>Pressionar Tab ao carregar a página</td><td>2.4.1 Ignorar Blocos</td></tr>
+            <tr><td>Navegação por Teclado</td><td>Tab / Enter / Espaço / Escape</td><td>2.1.1 Teclado</td></tr>
+            <tr><td>Anúncios ARIA Live</td><td>Automático ao trocar de seção</td><td>4.1.3 Mensagens</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Temas e Contrastes</h2>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Tema</th><th>Fundo Principal</th><th>Texto</th><th>Relação Contraste</th></tr></thead>
+          <tbody>
+            <tr><td>🌞 Claro</td><td>#ffffff</td><td>#1e293b</td><td>≥ 4.5:1 ✅ AA</td></tr>
+            <tr><td>🌙 Escuro</td><td>#0f172a</td><td>#f1f5f9</td><td>≥ 4.5:1 ✅ AA</td></tr>
+            <tr><td>🌓 Alto Contraste</td><td>#000000</td><td>#ffffff</td><td>≥ 7:1 ✅ AAA</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Atributos WAI-ARIA Implementados</h2>
+        <pre><code>&lt;!-- Estrutura semântica --&gt;
+&lt;header role="banner"&gt;
+&lt;aside role="complementary"&gt;
+&lt;nav aria-label="Menu Principal"&gt;
+&lt;main role="main" id="main-content"&gt;
+&lt;footer role="contentinfo"&gt;
+
+&lt;!-- Sidebar toggle --&gt;
+&lt;button aria-label="Abrir ou fechar o menu lateral"
+        aria-expanded="true"
+        aria-controls="app-aside"&gt;
+
+&lt;!-- Item de menu ativo --&gt;
+&lt;button aria-current="page"&gt;
+
+&lt;!-- Anúncios para leitores de tela --&gt;
+&lt;div aria-live="polite" aria-atomic="true"&gt;
+
+&lt;!-- Ícones decorativos ocultos --&gt;
+&lt;span aria-hidden="true"&gt;📊&lt;/span&gt;</code></pre>
+
+        <h2>Referências Normativas</h2>
+        <ul>
+          <li><a href="https://www.w3.org/TR/WCAG21/" target="_blank">WCAG 2.1 — Web Content Accessibility Guidelines</a></li>
+          <li><a href="https://www.w3.org/TR/wai-aria-1.1/" target="_blank">WAI-ARIA 1.1 — Accessible Rich Internet Applications</a></li>
+          <li><a href="https://html.spec.whatwg.org/" target="_blank">HTML Living Standard — WHATWG</a></li>
+        </ul>
+
+        <div class="doc-footer">
+          <p>© 2026 SafeWork — Sistema de Controle de Saúde e Segurança do Trabalho<br>
+          Desenvolvido conforme padrões W3C e WCAG 2.1 AA</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const section = document.getElementById(id);
+      if (section) section.classList.add('active');
+      event.currentTarget.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Keyboard navigation for nav items
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

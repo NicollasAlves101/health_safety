@@ -1,0 +1,79 @@
+<mxfile host="Electron" modified="2026-06-15T12:00:00.000Z" agent="Mozilla/5.0" version="20.0.0" type="device">
+  <diagram id="er_diagram" name="ER Diagram">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Setor -->
+        <mxCell id="setor" value="Setor&#10;- id (PK)&#10;- nome&#10;- responsavel&#10;- localizacao" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="160" height="90" as="geometry" />
+        </mxCell>
+        <!-- Cargo -->
+        <mxCell id="cargo" value="Cargo&#10;- id (PK)&#10;- nome&#10;- descricao&#10;- nivelRisco" style="shape=rect;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="100" y="240" width="160" height="90" as="geometry" />
+        </mxCell>
+        <!-- Colaborador -->
+        <mxCell id="colaborador" value="Colaborador&#10;- id (PK)&#10;- nome&#10;- cpf&#10;- cargoId (FK)&#10;- setorId (FK)&#10;- dataAdmissao&#10;- status" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="350" y="150" width="160" height="130" as="geometry" />
+        </mxCell>
+        <!-- Relacionamentos Colaborador -> Setor / Cargo -->
+        <mxCell id="edge1" edge="1" parent="1" source="colaborador" target="setor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="colaborador" target="cargo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- EPI -->
+        <mxCell id="epi" value="EPI&#10;- id (PK)&#10;- nome&#10;- descricao&#10;- certificadoAprovacao&#10;- validadeCA&#10;- quantidadeEstoque" style="shape=rect;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="50" width="180" height="110" as="geometry" />
+        </mxCell>
+        <!-- EntregaEPI -->
+        <mxCell id="entrega_epi" value="EntregaEPI&#10;- id (PK)&#10;- colaboradorId (FK)&#10;- epiId (FK)&#10;- dataEntrega&#10;- quantidade&#10;- validadeUsoDias&#10;- dataDevolucao&#10;- status" style="shape=rect;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="180" height="140" as="geometry" />
+        </mxCell>
+        <!-- Relacionamentos EntregaEPI -->
+        <mxCell id="edge3" edge="1" parent="1" source="entrega_epi" target="colaborador">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="entrega_epi" target="epi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Acidente -->
+        <mxCell id="acidente" value="Acidente&#10;- id (PK)&#10;- colaboradorId (FK)&#10;- setorId (FK)&#10;- dataOcorrencia&#10;- descricao&#10;- gravidade&#10;- providenciasTomadas" style="shape=rect;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="350" y="320" width="180" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="acidente" target="colaborador">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Exame Medico -->
+        <mxCell id="exame" value="ExameMedico&#10;- id (PK)&#10;- colaboradorId (FK)&#10;- tipoExame&#10;- dataRealizacao&#10;- resultado&#10;- observacoes" style="shape=rect;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="600" y="280" width="160" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="exame" target="colaborador">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Treinamento -->
+        <mxCell id="treinamento" value="Treinamento&#10;- id (PK)&#10;- nome&#10;- descricao&#10;- cargaHoraria&#10;- validadeMeses" style="shape=rect;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="450" width="160" height="90" as="geometry" />
+        </mxCell>
+        <!-- ParticipacaoTreinamento -->
+        <mxCell id="participacao" value="ParticipacaoTreinamento&#10;- id (PK)&#10;- colaboradorId (FK)&#10;- treinamentoId (FK)&#10;- dataRealizacao&#10;- status" style="shape=rect;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="600" y="430" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="participacao" target="colaborador">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="participacao" target="treinamento">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Inspecao -->
+        <mxCell id="inspecao" value="Inspecao&#10;- id (PK)&#10;- setorId (FK)&#10;- dataInspecao&#10;- itensAvaliados&#10;- status&#10;- observacoes" style="shape=rect;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="100" y="380" width="160" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="inspecao" target="setor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

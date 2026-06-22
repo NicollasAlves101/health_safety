@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeWork — Documentação Técnica</title>
+  <meta name="description" content="Dicionário de dados e diagramas técnicos do sistema SafeWork de Saúde e Segurança do Trabalho." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-card: #1c2128;
+      --bg-card-hover: #22272e;
+      --border: #30363d;
+      --border-active: #58a6ff;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #6e7681;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-purple: #bc8cff;
+      --accent-orange: #ffa657;
+      --accent-red: #ff7b72;
+      --accent-cyan: #39d353;
+      --pill-admissional: #1f4e79;
+      --shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a2332 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #58a6ff, #bc8cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      margin-top: 1px;
+    }
+
+    /* ─── NAV TABS ─── */
+    nav {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 6px;
+      position: relative;
+    }
+
+    .tab-btn:hover { background: var(--bg-card); color: var(--text-primary); }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--accent-blue);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 16px; right: 16px;
+      height: 2px;
+      background: var(--accent-blue);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .badge {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── MAIN LAYOUT ─── */
+    main { max-width: 1400px; margin: 0 auto; padding: 32px; }
+
+    .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .page-title span {
+      background: linear-gradient(90deg, #58a6ff, #bc8cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .meta-chips {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .chip .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+    /* ─── SEARCH BAR ─── */
+    .search-bar {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px 10px 40px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .search-bar input:focus { border-color: var(--accent-blue); }
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    .search-bar .search-icon {
+      position: absolute;
+      left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: 16px;
+    }
+
+    /* ─── ENTITY SECTION ─── */
+    .entity-section {
+      margin-bottom: 40px;
+    }
+
+    .entity-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entity-icon {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .entity-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .entity-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── TABLE ─── */
+    .table-wrap {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      text-align: left;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-card-hover); }
+
+    tbody td {
+      padding: 10px 16px;
+      vertical-align: top;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .col-field {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent-blue);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .col-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent-orange);
+    }
+
+    .badge-req {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .badge-req.yes { background: rgba(63,185,80,0.15); color: var(--accent-green); }
+    .badge-req.no  { background: rgba(139,148,158,0.12); color: var(--text-muted); }
+
+    .col-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent-purple);
+      max-width: 200px;
+    }
+
+    .col-default {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .col-desc {
+      color: var(--text-secondary);
+      font-size: 12px;
+      max-width: 300px;
+    }
+
+    /* ─── BUSINESS RULES ─── */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .rule-card:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .rule-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(88,166,255,0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .rule-entity {
+      font-size: 11px;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .rule-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ─── ENDPOINTS ─── */
+    .endpoint-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .endpoint-card:hover { border-color: var(--accent-green); }
+
+    .method-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(63,185,80,0.15);
+      color: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .endpoint-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      min-width: 200px;
+    }
+
+    .endpoint-class {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent-orange);
+      flex-shrink: 0;
+    }
+
+    .endpoint-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ─── DRAWIO VIEWER ─── */
+    .diagram-tabs {
+      display: flex; gap: 4px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .diagram-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .diagram-tab:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+
+    .diagram-tab.active {
+      background: rgba(88,166,255,0.1);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .diagram-viewer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      min-height: 600px;
+    }
+
+    .diagram-toolbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .diagram-toolbar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .diagram-toolbar-actions {
+      display: flex; gap: 8px;
+    }
+
+    .toolbar-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    .toolbar-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    #drawio-embed-frame {
+      width: 100%;
+      height: 680px;
+      border: none;
+      background: #fff;
+    }
+
+    .diagram-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 60px 32px;
+      text-align: center;
+    }
+
+    .fallback-icon { font-size: 56px; }
+
+    .fallback-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .fallback-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .fallback-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      border: none;
+      color: #0d1117;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+
+    /* Zoom controls */
+    .zoom-controls {
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .zoom-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 28px; height: 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .zoom-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+
+    .zoom-level {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 40px;
+      text-align: center;
+    }
+
+    /* Scrollable XML preview */
+    .xml-preview {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      overflow: auto;
+      max-height: 500px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      white-space: pre;
+      margin-top: 16px;
+    }
+
+    .xml-tag { color: var(--accent-blue); }
+    .xml-attr { color: var(--accent-orange); }
+    .xml-string { color: var(--accent-green); }
+    .xml-comment { color: var(--text-muted); font-style: italic; }
+
+    /* hidden filter row */
+    tr.filtered { display: none; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main { padding: 20px 16px; }
+      .header-inner { padding: 0; }
+      header { padding: 0 16px; }
+      .endpoint-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div>
+        <div class="logo-text">SafeWork</div>
+        <div class="logo-subtitle">Documentação Técnica</div>
+      </div>
+    </a>
+    <nav>
+      <button class="tab-btn active" id="btn-dict" onclick="showTab('dict')">
+        📋 Dicionário de Dados <span class="badge">10 entidades</span>
+      </button>
+      <button class="tab-btn" id="btn-drawio" onclick="showTab('drawio')">
+        🗂️ Diagramas .drawio <span class="badge">3 páginas</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main>
+
+  <!-- ─────────── TAB: DICIONÁRIO DE DADOS ─────────── -->
+  <div class="tab-panel active" id="panel-dict">
+    <div class="page-header">
+      <h1 class="page-title">Dicionário de <span>Dados</span></h1>
+      <p class="page-desc">Definição completa de todas as entidades, campos, tipos, restrições e regras de negócio do sistema SafeWork.</p>
+      <div class="meta-chips">
+        <span class="chip"><span class="dot" style="background:#58a6ff"></span> Versão 1.0</span>
+        <span class="chip"><span class="dot" style="background:#3fb950"></span> 15/06/2026</span>
+        <span class="chip"><span class="dot" style="background:#bc8cff"></span> Arquitetura: In-Memory / JavaScript POO</span>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Buscar campo, entidade, tipo..." oninput="filterTable(this.value)" />
+    </div>
+
+    <!-- COLABORADOR -->
+    <div class="entity-section" data-entity="colaborador">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(106,27,154,0.2)">👤</div>
+        <span class="entity-name">COLABORADOR</span>
+        <span class="entity-count">7 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th>
+            <th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do colaborador</td></tr>
+            <tr><td class="col-field">nome</td><td class="col-type">string</td><td>max 150 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Nome completo do colaborador</td></tr>
+            <tr><td class="col-field">cpf</td><td class="col-type">string</td><td>11 dígitos (000.000.000-00)</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Único no sistema — CPF válido</td><td class="col-desc">Cadastro de Pessoa Física (formatado na saída toJSON)</td></tr>
+            <tr><td class="col-field">cargoId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. CARGO.id</td><td class="col-desc">Cargo atual do colaborador</td></tr>
+            <tr><td class="col-field">setorId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. SETOR.id</td><td class="col-desc">Setor de lotação do colaborador</td></tr>
+            <tr><td class="col-field">dataAdmissao</td><td class="col-type">string</td><td>YYYY-MM-DD</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Data válida</td><td class="col-desc">Data de admissão na empresa</td></tr>
+            <tr><td class="col-field">status</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req no">— Não</span></td><td class="col-default">'Ativo'</td><td class="col-domain">'Ativo' | 'Inativo'</td><td class="col-desc">Situação funcional atual do colaborador</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETOR -->
+    <div class="entity-section" data-entity="setor">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(173,20,87,0.2)">🏢</div>
+        <span class="entity-name">SETOR</span>
+        <span class="entity-count">4 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do setor</td></tr>
+            <tr><td class="col-field">nome</td><td class="col-type">string</td><td>max 100 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Nome do setor (ex: Produção)</td></tr>
+            <tr><td class="col-field">responsavel</td><td class="col-type">string</td><td>max 150 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Nome do responsável pelo setor</td></tr>
+            <tr><td class="col-field">localizacao</td><td class="col-type">string</td><td>max 200 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Localização física do setor na empresa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CARGO -->
+    <div class="entity-section" data-entity="cargo">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(198,40,40,0.2)">💼</div>
+        <span class="entity-name">CARGO</span>
+        <span class="entity-count">4 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do cargo</td></tr>
+            <tr><td class="col-field">nome</td><td class="col-type">string</td><td>max 100 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Nome do cargo (ex: Operador de Torno)</td></tr>
+            <tr><td class="col-field">descricao</td><td class="col-type">string</td><td>texto longo</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Descrição das atividades e responsabilidades</td></tr>
+            <tr><td class="col-field">nivelRisco</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req no">— Não</span></td><td class="col-default">'Baixo'</td><td class="col-domain">'Baixo' | 'Médio' | 'Alto'</td><td class="col-desc">Classificação do risco ocupacional do cargo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EPI -->
+    <div class="entity-section" data-entity="epi">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(230,81,0,0.2)">🦺</div>
+        <span class="entity-name">EPI — Equipamento de Proteção Individual</span>
+        <span class="entity-count">6 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do EPI</td></tr>
+            <tr><td class="col-field">nome</td><td class="col-type">string</td><td>max 150 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Nome do equipamento (ex: Bota de Segurança)</td></tr>
+            <tr><td class="col-field">descricao</td><td class="col-type">string</td><td>texto longo</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Descrição técnica do equipamento</td></tr>
+            <tr><td class="col-field">certificadoAprovacao</td><td class="col-type">string</td><td>max 20 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Número CA emitido pelo MTE</td><td class="col-desc">Número do Certificado de Aprovação (CA) do Ministério do Trabalho</td></tr>
+            <tr><td class="col-field">validadeCA</td><td class="col-type">string</td><td>YYYY-MM-DD</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Data válida</td><td class="col-desc">Data de vencimento do Certificado de Aprovação</td></tr>
+            <tr><td class="col-field">quantidadeEstoque</td><td class="col-type">number</td><td>integer &gt;= 0</td><td><span class="badge-req no">— Não</span></td><td class="col-default">0</td><td class="col-domain">&gt;= 0 (auto-atualizado)</td><td class="col-desc">Quantidade disponível em estoque</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ENTREGA_EPI -->
+    <div class="entity-section" data-entity="entrega_epi">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(245,127,23,0.2)">📦</div>
+        <span class="entity-name">ENTREGA_EPI</span>
+        <span class="entity-count">8 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do registro de entrega</td></tr>
+            <tr><td class="col-field">colaboradorId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. COLABORADOR.id</td><td class="col-desc">Colaborador que recebeu o EPI</td></tr>
+            <tr><td class="col-field">epiId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. EPI.id</td><td class="col-desc">EPI que foi entregue</td></tr>
+            <tr><td class="col-field">dataEntrega</td><td class="col-type">string</td><td>YYYY-MM-DD</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Data válida</td><td class="col-desc">Data em que o EPI foi entregue ao colaborador</td></tr>
+            <tr><td class="col-field">quantidade</td><td class="col-type">number</td><td>integer &gt;= 1</td><td><span class="badge-req no">— Não</span></td><td class="col-default">1</td><td class="col-domain">&gt;= 1</td><td class="col-desc">Quantidade de unidades entregues (subtrai do estoque)</td></tr>
+            <tr><td class="col-field">validadeUsoDias</td><td class="col-type">number</td><td>integer &gt;= 1</td><td><span class="badge-req no">— Não</span></td><td class="col-default">180</td><td class="col-domain">&gt;= 1</td><td class="col-desc">Vida útil do EPI em dias a partir da data de entrega</td></tr>
+            <tr><td class="col-field">dataDevolucao</td><td class="col-type">string|null</td><td>YYYY-MM-DD ou null</td><td><span class="badge-req no">— Não</span></td><td class="col-default">null</td><td class="col-domain">Data válida ou null</td><td class="col-desc">Data em que o EPI foi devolvido (nulo se ainda em uso)</td></tr>
+            <tr><td class="col-field">status</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req no">— Não</span></td><td class="col-default">'Entregue'</td><td class="col-domain">'Entregue' | 'Devolvido' | 'Expirado'</td><td class="col-desc">Situação atual do EPI entregue (Expirado é calculado automaticamente)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ACIDENTE -->
+    <div class="entity-section" data-entity="acidente">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(183,28,28,0.2)">🚨</div>
+        <span class="entity-name">ACIDENTE</span>
+        <span class="entity-count">7 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do registro de acidente</td></tr>
+            <tr><td class="col-field">colaboradorId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. COLABORADOR.id</td><td class="col-desc">Colaborador envolvido no acidente</td></tr>
+            <tr><td class="col-field">setorId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. SETOR.id</td><td class="col-desc">Setor onde o acidente ocorreu</td></tr>
+            <tr><td class="col-field">dataOcorrencia</td><td class="col-type">string</td><td>YYYY-MM-DD</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Data válida</td><td class="col-desc">Data em que o acidente ocorreu</td></tr>
+            <tr><td class="col-field">descricao</td><td class="col-type">string</td><td>texto longo</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Descrição detalhada do acidente e circunstâncias</td></tr>
+            <tr><td class="col-field">gravidade</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req no">— Não</span></td><td class="col-default">'Leve'</td><td class="col-domain">'Leve' | 'Moderada' | 'Grave'</td><td class="col-desc">Classificação da gravidade conforme NR-4</td></tr>
+            <tr><td class="col-field">providenciasTomadas</td><td class="col-type">string</td><td>texto longo</td><td><span class="badge-req no">— Não</span></td><td class="col-default">''</td><td class="col-domain">Texto livre</td><td class="col-desc">Ações corretivas e preventivas tomadas após o acidente</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EXAME_MEDICO -->
+    <div class="entity-section" data-entity="exame_medico">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(0,105,92,0.2)">🩺</div>
+        <span class="entity-name">EXAME_MEDICO</span>
+        <span class="entity-count">6 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do registro de exame</td></tr>
+            <tr><td class="col-field">colaboradorId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. COLABORADOR.id</td><td class="col-desc">Colaborador que realizou o exame</td></tr>
+            <tr><td class="col-field">tipoExame</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">'Admissional' | 'Periódico' | 'Demissional' | 'Retorno ao Trabalho'</td><td class="col-desc">Tipo do exame médico conforme NR-7</td></tr>
+            <tr><td class="col-field">dataRealizacao</td><td class="col-type">string</td><td>YYYY-MM-DD</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Data válida</td><td class="col-desc">Data em que o exame foi realizado</td></tr>
+            <tr><td class="col-field">resultado</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req no">— Não</span></td><td class="col-default">'Apto'</td><td class="col-domain">'Apto' | 'Inapto'</td><td class="col-desc">Resultado final do exame (laudo médico)</td></tr>
+            <tr><td class="col-field">observacoes</td><td class="col-type">string</td><td>texto longo</td><td><span class="badge-req no">— Não</span></td><td class="col-default">''</td><td class="col-domain">Texto livre</td><td class="col-desc">Observações clínicas relevantes do médico examinador</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TREINAMENTO -->
+    <div class="entity-section" data-entity="treinamento">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(21,101,192,0.2)">📚</div>
+        <span class="entity-name">TREINAMENTO</span>
+        <span class="entity-count">5 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único do treinamento</td></tr>
+            <tr><td class="col-field">nome</td><td class="col-type">string</td><td>max 200 chars</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Nome do treinamento (ex: NR 12 - Segurança em Máquinas)</td></tr>
+            <tr><td class="col-field">descricao</td><td class="col-type">string</td><td>texto longo</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Texto livre</td><td class="col-desc">Ementa e conteúdo programático do treinamento</td></tr>
+            <tr><td class="col-field">cargaHoraria</td><td class="col-type">number</td><td>integer &gt;= 1</td><td><span class="badge-req no">— Não</span></td><td class="col-default">8</td><td class="col-domain">&gt;= 1</td><td class="col-desc">Carga horária total do treinamento em horas</td></tr>
+            <tr><td class="col-field">validadeMeses</td><td class="col-type">number</td><td>integer &gt;= 1</td><td><span class="badge-req no">— Não</span></td><td class="col-default">12</td><td class="col-domain">&gt;= 1</td><td class="col-desc">Validade do treinamento em meses (para reciclagem)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PARTICIPACAO_TREINAMENTO -->
+    <div class="entity-section" data-entity="participacao_treinamento">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(0,131,143,0.2)">🎓</div>
+        <span class="entity-name">PARTICIPACAO_TREINAMENTO</span>
+        <span class="entity-count">5 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único da participação</td></tr>
+            <tr><td class="col-field">colaboradorId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. COLABORADOR.id</td><td class="col-desc">Colaborador que participou do treinamento</td></tr>
+            <tr><td class="col-field">treinamentoId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. TREINAMENTO.id</td><td class="col-desc">Treinamento realizado</td></tr>
+            <tr><td class="col-field">dataRealizacao</td><td class="col-type">string</td><td>YYYY-MM-DD</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Data válida</td><td class="col-desc">Data em que o treinamento foi realizado</td></tr>
+            <tr><td class="col-field">status</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req no">— Não</span></td><td class="col-default">'Pendente'</td><td class="col-domain">'Aprovado' | 'Reprovado' | 'Pendente'</td><td class="col-desc">Resultado da participação no treinamento</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INSPECAO -->
+    <div class="entity-section" data-entity="inspecao">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(69,39,160,0.2)">🔍</div>
+        <span class="entity-name">INSPECAO</span>
+        <span class="entity-count">6 campos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo JS</th><th>Tamanho / Formato</th><th>Obrigatório</th><th>Padrão</th><th>Domínio / Restrição</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td class="col-field">id</td><td class="col-type">number</td><td>integer auto-incremento</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">Auto</td><td class="col-domain">&gt;= 1 único</td><td class="col-desc">Identificador único da inspeção</td></tr>
+            <tr><td class="col-field">setorId</td><td class="col-type">number</td><td>integer FK</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Ref. SETOR.id</td><td class="col-desc">Setor inspecionado</td></tr>
+            <tr><td class="col-field">dataInspecao</td><td class="col-type">string</td><td>YYYY-MM-DD</td><td><span class="badge-req yes">✓ Sim</span></td><td class="col-default">—</td><td class="col-domain">Data válida</td><td class="col-desc">Data em que a inspeção foi realizada</td></tr>
+            <tr><td class="col-field">itensAvaliados</td><td class="col-type">Array</td><td>JSON Array de objetos</td><td><span class="badge-req no">— Não</span></td><td class="col-default">[]</td><td class="col-domain">Array de {nome: string; aprovado: boolean}</td><td class="col-desc">Lista de itens avaliados e seus resultados (checklist)</td></tr>
+            <tr><td class="col-field">status</td><td class="col-type">string</td><td>enum</td><td><span class="badge-req no">— Não</span></td><td class="col-default">'Aprovado'</td><td class="col-domain">'Aprovado' | 'Reprovado com Pendências'</td><td class="col-desc">Status geral da inspeção (calculado automaticamente)</td></tr>
+            <tr><td class="col-field">observacoes</td><td class="col-type">string</td><td>texto longo</td><td><span class="badge-req no">— Não</span></td><td class="col-default">''</td><td class="col-domain">Texto livre</td><td class="col-desc">Observações gerais e não conformidades identificadas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REGRAS DE NEGÓCIO -->
+    <div class="entity-section">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(88,166,255,0.15)">⚙️</div>
+        <span class="entity-name">REGRAS DE NEGÓCIO</span>
+        <span class="entity-count">10 regras</span>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-card"><div class="rule-id">RN-01</div><div class="rule-entity">EPI / ENTREGA_EPI</div><div class="rule-desc">Ao criar uma EntregaEpi o sistema verifica se o EPI existe e se há estoque suficiente. Se insuficiente retorna HTTP 400.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-02</div><div class="rule-entity">EPI / ENTREGA_EPI</div><div class="rule-desc">A quantidade do estoque do EPI é decrementada automaticamente ao confirmar uma entrega.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-03</div><div class="rule-entity">EPI / ENTREGA_EPI</div><div class="rule-desc">Ao registrar devolução (status → Devolvido) o estoque do EPI é reposto automaticamente.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-04</div><div class="rule-entity">EPI / ENTREGA_EPI</div><div class="rule-desc">Ao deletar uma EntregaEpi com status 'Entregue' o estoque do EPI é reposto automaticamente.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-05</div><div class="rule-entity">ENTREGA_EPI</div><div class="rule-desc">O status 'Expirado' é calculado automaticamente pelo método estaExpirada() comparando dataEntrega + validadeUsoDias com a data atual.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-06</div><div class="rule-entity">EPI</div><div class="rule-desc">O método estaVencido() compara validadeCA com a data de referência para alertar sobre CAs vencidos.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-07</div><div class="rule-entity">COLABORADOR</div><div class="rule-desc">O status só aceita os valores 'Ativo' ou 'Inativo'. Qualquer outro valor é rejeitado pelo método atualizarStatus().</div></div>
+        <div class="rule-card"><div class="rule-id">RN-08</div><div class="rule-entity">INSPECAO</div><div class="rule-desc">O status da inspeção é definido automaticamente pelo método definirStatusFinal(): se qualquer item tiver aprovado=false → 'Reprovado com Pendências'.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-09</div><div class="rule-entity">PARTICIPACAO_TREINAMENTO</div><div class="rule-desc">O relatório de treinamentos pendentes verifica a validade via calcularProximaReciclagem() e classifica como 'Expirado (Reciclagem Necessária)' quando vencido.</div></div>
+        <div class="rule-card"><div class="rule-id">RN-10</div><div class="rule-entity">CARGO</div><div class="rule-desc">nivelRisco impacta na seleção de EPIs obrigatórios e periodicidade de exames (controle manual pelo gestor via dashboard).</div></div>
+      </div>
+    </div>
+
+    <!-- ENDPOINTS -->
+    <div class="entity-section">
+      <div class="entity-header">
+        <div class="entity-icon" style="background:rgba(63,185,80,0.15)">🌐</div>
+        <span class="entity-name">ENDPOINTS — Mapeamento de Recursos</span>
+        <span class="entity-count">13 rotas</span>
+      </div>
+      <div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/colaboradores</span><span class="endpoint-class">Colaborador</span><span class="endpoint-desc">Gestão de colaboradores</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/setores</span><span class="endpoint-class">Setor</span><span class="endpoint-desc">Gestão de setores</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/cargos</span><span class="endpoint-class">Cargo</span><span class="endpoint-desc">Gestão de cargos</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/epis</span><span class="endpoint-class">Epi</span><span class="endpoint-desc">Gestão de EPIs</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/entregas-epi</span><span class="endpoint-class">EntregaEpi</span><span class="endpoint-desc">Controle de entregas de EPI</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/acidentes</span><span class="endpoint-class">Acidente</span><span class="endpoint-desc">Registro de acidentes</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/exames</span><span class="endpoint-class">ExameMedico</span><span class="endpoint-desc">Controle de exames médicos</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/treinamentos</span><span class="endpoint-class">Treinamento</span><span class="endpoint-desc">Gestão de treinamentos</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/participacoes</span><span class="endpoint-class">ParticipacaoTreinamento</span><span class="endpoint-desc">Participações em treinamentos</span></div>
+        <div class="endpoint-card"><span class="method-badge">REST</span><span class="endpoint-url">/api/inspecoes</span><span class="endpoint-class">Inspecao</span><span class="endpoint-desc">Inspeções de segurança</span></div>
+        <div class="endpoint-card"><span class="method-badge">GET</span><span class="endpoint-url">/api/relatorios/estatisticas</span><span class="endpoint-class">Database</span><span class="endpoint-desc">Dashboard KPIs consolidados</span></div>
+        <div class="endpoint-card"><span class="method-badge">GET</span><span class="endpoint-url">/api/relatorios/acidentes</span><span class="endpoint-class">Database</span><span class="endpoint-desc">Relatório de acidentes por setor</span></div>
+        <div class="endpoint-card"><span class="method-badge">GET</span><span class="endpoint-url">/api/relatorios/treinamentos</span><span class="endpoint-class">Database</span><span class="endpoint-desc">Relatório de treinamentos pendentes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────── TAB: DRAWIO ─────────── -->
+  <div class="tab-panel" id="panel-drawio">
+    <div class="page-header">
+      <h1 class="page-title">Diagramas <span>Draw.io</span></h1>
+      <p class="page-desc">Visualização interativa dos diagramas técnicos do SafeWork. Abra no app draw.io para editar.</p>
+      <div class="meta-chips">
+        <span class="chip"><span class="dot" style="background:#58a6ff"></span> 3 páginas de diagrama</span>
+        <span class="chip"><span class="dot" style="background:#3fb950"></span> Arquitetura · Classes · ER</span>
+        <span class="chip"><span class="dot" style="background:#ffa657"></span> safework_diagrams.drawio</span>
+      </div>
+    </div>
+
+    <div class="diagram-tabs">
+      <button class="diagram-tab active" onclick="selectDiagram(0, this)">1. Arquitetura Geral</button>
+      <button class="diagram-tab" onclick="selectDiagram(1, this)">2. Diagrama de Classes</button>
+      <button class="diagram-tab" onclick="selectDiagram(2, this)">3. Diagrama ER (Lógico)</button>
+      <button class="diagram-tab" onclick="selectDiagram(3, this)">4. Fluxo de Dados</button>
+      <button class="diagram-tab" onclick="selectDiagram(4, this)">5. Fluxo EPI</button>
+      <button class="diagram-tab" onclick="selectDiagram(5, this)">6. Caso de Uso</button>
+    </div>
+
+    <div class="diagram-viewer">
+      <div class="diagram-toolbar">
+        <span class="diagram-toolbar-title" id="diagram-current-title">1. Arquitetura Geral do Sistema</span>
+        <div class="diagram-toolbar-actions">
+          <div class="zoom-controls">
+            <button class="zoom-btn" onclick="zoomOut()" title="Diminuir zoom">−</button>
+            <span class="zoom-level" id="zoom-level">100%</span>
+            <button class="zoom-btn" onclick="zoomIn()" title="Aumentar zoom">+</button>
+            <button class="zoom-btn" onclick="zoomReset()" title="Resetar zoom" style="width:auto;padding:0 8px;font-size:11px;">Reset</button>
+          </div>
+          <a href="safework_diagrams.drawio" download class="toolbar-btn">⬇️ Baixar .drawio</a>
+          <a href="https://app.diagrams.net/?url=" id="open-diagrams-btn" target="_blank" class="toolbar-btn">🌐 Abrir no draw.io</a>
+        </div>
+      </div>
+
+      <!-- Embed via diagrams.net viewer -->
+      <div id="drawio-container" style="position:relative; overflow:auto;">
+        <div class="diagram-fallback" id="drawio-fallback">
+          <div class="fallback-icon">🗺️</div>
+          <div class="fallback-title">Visualizador de Diagramas</div>
+          <div class="fallback-desc">
+            O arquivo <strong>safework_diagrams.drawio</strong> contém 6 páginas de diagramas técnicos.<br/>
+            Para a melhor experiência, abra diretamente no draw.io.
+          </div>
+          <div class="fallback-btns">
+            <a href="https://app.diagrams.net/" target="_blank" class="btn-primary">🌐 Abrir app.diagrams.net</a>
+            <a href="safework_diagrams.drawio" download class="btn-secondary">⬇️ Baixar arquivo .drawio</a>
+          </div>
+
+          <div style="margin-top:40px; width:100%; max-width:900px;">
+            <div style="font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:12px; text-align:left;">
+              📄 Páginas do arquivo:
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:10px;">
+              <div class="rule-card">
+                <div class="rule-id">PÁG 1</div>
+                <div class="rule-entity" style="color:var(--accent-blue)">Arquitetura Geral</div>
+                <div class="rule-desc">Visão geral do sistema: Cliente (Browser), Servidor Node.js e Armazenamento In-Memory. Componentes: index.html, style.css, script.js, server.js, ApiController, Database.</div>
+              </div>
+              <div class="rule-card">
+                <div class="rule-id">PÁG 2</div>
+                <div class="rule-entity" style="color:var(--accent-purple)">Diagrama de Classes (POO)</div>
+                <div class="rule-desc">10 classes de modelo + Database + ApiController. Atributos, métodos e relacionamentos entre todas as entidades do backend.</div>
+              </div>
+              <div class="rule-card">
+                <div class="rule-id">PÁG 3</div>
+                <div class="rule-entity" style="color:var(--accent-orange)">Diagrama ER (Lógico)</div>
+                <div class="rule-desc">Modelo entidade-relacionamento com cardinalidades (1:N). Chaves primárias e estrangeiras, relacionamentos entre Colaborador, Setor, Cargo, EPI e demais entidades.</div>
+              </div>
+              <div class="rule-card">
+                <div class="rule-id">PÁG 4</div>
+                <div class="rule-entity" style="color:var(--accent-green)">Fluxo de Dados (DFD)</div>
+                <div class="rule-desc">Fluxo completo de uma requisição HTTP: Cliente → server.js → ApiController → Database → Modelo → JSON de resposta.</div>
+              </div>
+              <div class="rule-card">
+                <div class="rule-id">PÁG 5</div>
+                <div class="rule-entity" style="color:var(--accent-red)">Fluxo de Entrega de EPI</div>
+                <div class="rule-desc">Fluxograma detalhado do processo de entrega de EPI: validação de estoque, decremento automático, registro de devolução e reposição.</div>
+              </div>
+              <div class="rule-card">
+                <div class="rule-id">PÁG 6</div>
+                <div class="rule-entity" style="color:var(--accent-cyan)">Caso de Uso</div>
+                <div class="rule-desc">Diagrama UML de casos de uso com o ator Gestor de SST e todas as funcionalidades disponíveis no sistema SafeWork.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // ─── TAB SWITCHING ───
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    document.getElementById('btn-' + id).classList.add('active');
+  }
+
+  // ─── SEARCH / FILTER ───
+  function filterTable(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('.entity-section').forEach(section => {
+      const rows = section.querySelectorAll('tbody tr');
+      let anyVisible = false;
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const match = !q || text.includes(q);
+        row.classList.toggle('filtered', !match);
+        if (match) anyVisible = true;
+      });
+      // also check entity name
+      const entityName = section.getAttribute('data-entity') || '';
+      if (!q || entityName.includes(q) || section.querySelector('.entity-name').textContent.toLowerCase().includes(q)) {
+        anyVisible = true;
+        rows.forEach(r => r.classList.remove('filtered'));
+      }
+      section.style.display = anyVisible ? '' : 'none';
+    });
+  }
+
+  // ─── DIAGRAM TABS ───
+  const diagramTitles = [
+    '1. Arquitetura Geral do Sistema',
+    '2. Diagrama de Classes (Backend POO)',
+    '3. Diagrama Entidade-Relacionamento (Modelo Lógico)',
+    '4. Fluxo de Dados (DFD — Nível 1)',
+    '5. Fluxo de Entrega de EPI',
+    '6. Diagrama de Caso de Uso'
+  ];
+
+  function selectDiagram(index, btn) {
+    document.querySelectorAll('.diagram-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('diagram-current-title').textContent = diagramTitles[index];
+  }
+
+  // ─── ZOOM ───
+  let zoom = 100;
+  function zoomIn()    { zoom = Math.min(zoom + 20, 300); applyZoom(); }
+  function zoomOut()   { zoom = Math.max(zoom - 20, 40);  applyZoom(); }
+  function zoomReset() { zoom = 100; applyZoom(); }
+  function applyZoom() {
+    document.getElementById('zoom-level').textContent = zoom + '%';
+    const c = document.getElementById('drawio-container');
+    c.style.transform = `scale(${zoom/100})`;
+    c.style.transformOrigin = 'top left';
+  }
+</script>
+</body>
+</html>
